@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lily58 Pro : liste d'achats</title>
+<style>
+/* Tokens repris de Fluid Functionalism (github.com/mickadesign/fluid-functionalism) */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FAFAFA,#171717);--card:light-dark(#FFF,#252525);--muted:light-dark(#F4F4F5,#1E1E1E);
+  --fg:light-dark(#171717,#F5F5F5);--mut:light-dark(#686868,#A3A3A3);
+  --border:color-mix(in oklab,var(--fg) 12%,transparent);--hover:light-dark(rgb(0 0 0/.04),rgb(255 255 255/.06));
+  --accent:#6B97FF;--ok:light-dark(#15803D,#86EFAC);--warn:light-dark(#B45309,#FCD34D);
+  --sh:rgb(0 0 0/.06);--shadow:0 0 0 1px var(--sh),0 1px 1px -.5px var(--sh),0 3px 3px -1.5px var(--sh)}
+@media (prefers-color-scheme:dark){:root{--shadow:inset 0 0 0 1px rgb(255 255 255/.07),0 2px 4px rgb(0 0 0/.2)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,"Inter Variable",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 72px}
+h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.02em}
+h2{margin:44px 0 12px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+h3{margin:0;font-size:14px;font-weight:600}
+p{margin:0}a{color:inherit;text-decoration-color:var(--border);text-underline-offset:3px}a:hover{text-decoration-color:currentColor}
+small,.mut{color:var(--mut)}small{font-size:12.5px}
+.card{background:var(--card);border-radius:12px;box-shadow:var(--shadow)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 24px;margin:24px 0 16px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0 0 4px;color:var(--mut);font-size:12.5px}
+.seg{display:inline-flex;background:var(--muted);border-radius:10px;padding:3px;box-shadow:inset 0 0 0 1px var(--border)}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:block;padding:7px 13px;border-radius:7px;color:var(--mut);transition:background .12s,color .12s}
+.seg label:hover span{color:var(--fg)}
+.seg input:checked+span{background:var(--card);color:var(--fg);font-weight:550;box-shadow:var(--shadow)}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--mut);font-size:12.5px}
+th,td{padding:9px 16px;text-align:right;vertical-align:top;border-top:1px solid var(--border)}
+thead th,table tr:first-child>*{border-top:0}
+th:first-child,td:first-child{text-align:left}
+td .n{font-weight:500}td:first-child{overflow-wrap:anywhere}td:not(:first-child){white-space:nowrap}
+.cmp td,.cmp th{width:32%}.cmp thead th{padding:14px 16px;color:var(--fg);font-size:14px;font-weight:600}
+.cmp th:first-child,.cmp td:first-child{width:36%}
+.cmp .tot td{font-size:22px;font-weight:600;letter-spacing:-.02em;padding:14px 16px}
+.cmp .tot td:first-child{font-size:14px;letter-spacing:0;vertical-align:middle}
+.cmp .best{color:var(--ok)}.cmp .sub{display:block;font-size:12.5px;font-weight:400;color:var(--mut);letter-spacing:0}
+.bar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:44px 0 12px}.bar h2{margin:0}
+.order{margin-bottom:16px;overflow:hidden}
+.order header{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.order footer{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:flex-end;padding:10px 16px;background:var(--muted);border-top:1px solid var(--border);font-variant-numeric:tabular-nums}
+input[type=number]{font:inherit;width:84px;padding:5px 8px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--fg)}
+.warn{color:var(--warn);font-size:12.5px;white-space:nowrap}
+.mob{display:none}
+.boards tr:first-child .n::after{content:"Recommandé";margin-left:8px;font-size:12px;font-weight:500;color:var(--ok)}
+ul{margin:0;padding:14px 16px 14px 32px}li+li{margin-top:7px}
+.off .body,.off td:not(:first-child){opacity:.5}
+.pick{display:flex;align-items:flex-start;gap:4px}.pick .body{min-width:0}
+.tick{flex:none;display:grid;place-items:center;width:36px;height:36px;margin:-8px 0 -8px -9px;cursor:pointer}
+.tick input{width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:pointer}
+.order header{align-items:center}.order header .pick{align-items:center}
+.note{padding:10px 16px;border-top:1px solid var(--border);color:var(--mut);font-size:12.5px}
+button{font:inherit;color:var(--fg);background:var(--card);border:0;border-radius:8px;padding:7px 13px;box-shadow:var(--shadow);cursor:pointer}button:hover{background:var(--hover)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (max-width:640px){main{padding:24px 14px 56px}th,td{padding:9px 10px}.opt{display:none}.mob{display:block}.seg span{padding:11px 11px}
+  .cmp .tot td{font-size:18px;padding:12px 10px}.order footer{justify-content:flex-start;padding:10px}.order header{padding:12px 10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.controls,.bar .tools,.tick,.off,.empty{display:none}.card{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Lily58 Pro, liste d'achats</h1>
+  <p class="mut" id="date"></p>
+  <div class="controls" id="controls"></div>
+  <div class="card" id="compare"></div>
+  <div class="bar"><div><h2>Commandes à passer</h2><small>Décoche ce dont tu n'as pas besoin, le total se recalcule.</small></div>
+    <div class="tools"><button type="button" id="reset" hidden>Tout cocher</button><div class="seg" id="tabs" role="group" aria-label="Scénario détaillé"></div></div></div>
+  <div id="orders"></div>
+  <h2>À imprimer en PETG</h2>
+  <div class="card" id="print"></div>
+  <h2>Quelle carte choisir</h2>
+  <div class="card"><table class="boards" id="boards"></table></div>
+  <h2>Avant de commander</h2>
+  <div class="card"><ul>
+    <li>Colis hors UE : 3 € de douane et 2 € de traitement par catégorie d'article, plus 20 % de TVA (<a href="https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne">douane.gouv.fr</a>, <a href="https://www.lcsc.com/help-center/notice/eu-union-handling-fee">LCSC</a>). Le nombre de catégories est estimé d'après les produits.</li>
+    <li>Le port LCSC (10 €) est une hypothèse : remplace-le par celui de ton panier, le total se recalcule.</li>
+    <li>Jack TRRS LCSC : cotes à 0,2–0,6 mm de l'empreinte. Le présenter à blanc avant de souder.</li>
+    <li>Boîtier incliné : prévu pour le Lily58L. Imprimer d'abord une plaque (environ 19 g) et la présenter sur le PCB. Repose-poignets : liège ou néoprène de 4 mm, non compté.</li>
+    <li>Touches : imprimer 2 essais avant la série pour régler le serrage sur la tige. L'auteur recommande la résine pour un meilleur toucher.</li>
+    <li>Sens de la carte : composants vers le PCB, dans les trous encadrés. Le cadre n'est pas du même côté à gauche et à droite (<a href="https://github.com/kata0510/Lily58/blob/master/Pro/Doc/buildguide_en.md#install-pro-micro">guide de montage</a>).</li>
+    <li>Carte démontable sans écran, scénario LCSC : casser les barrettes en morceaux de 12, souder les femelles sur le PCB, y emboîter les mâles, poser la carte, puis la souder et couper ce qui dépasse. Essayer un morceau mâle dans une femelle avant de souder.</li>
+    <li>Carte démontable avec écran, et kit UE : souder les supports bas sur le PCB, y enfoncer les broches Mill-Max, poser la carte, puis souder les broches et couper ce qui dépasse. Les barrettes carrées fournies avec les cartes n'entrent pas dans ces supports.</li>
+    <li>Carte soudée : la barrette ne laisse que 2,5 mm sous la carte. Vérifier à blanc que la prise USB-C ne touche pas le PCB.</li>
+    <li>Carte Keycapsss RP2040 : elle a 13 trous par côté, le PCB en a 12. Laisser vide la rangée côté USB, marquée 10 et 11.</li>
+    <li>PCB du scénario LCSC : les fichiers du dossier gerbers ont des trous agrandis à 1,0 mm, pour les supports comme pour les barrettes. Ils ne conviennent plus aux broches à ressort (con-through).</li>
+    <li>Ne jamais brancher ou débrancher le câble TRRS quand le clavier est alimenté.</li>
+    <li>Matériel supposé disponible : fer à souder, étain, imprimante 3D et filament.</li>
+  </ul></div>
+</main>
+<script>
+'use strict';
+
+const sum = values => values.reduce((a, b) => a + b, 0);
+
+function lineHT(item, meta, vendor) {
+  if (item.price === null) return null;
+  const eur = item.qty * item.price * (item.currency === 'USD' ? meta.usd_eur : 1);
+  // boutiques UE : prix affichés TTC ; hors UE : HT
+  return vendor.outside_eu ? eur : eur / (1 + meta.vat);
+}
+
+function lineTTC(item, meta, vendor) {
+  const ht = lineHT(item, meta, vendor);
+  return ht === null ? null : ht * (1 + meta.vat);
+}
+
+// clé de la case à cocher, commune aux articles équivalents des deux scénarios
+const keyOf = entry => entry.role || entry.id;
+const isWanted = (entry, opts) => !(opts.excluded || []).includes(keyOf(entry));
+
+function isSelected(item, opts) {
+  return item.scenarios.includes(opts.scenario)
+    && (!item.case || item.case === opts.case)
+    && (!item.switches || item.switches === opts.switches)
+    && (!item.mount || item.mount === opts.mount)
+    && (!item.option || Boolean(opts[item.option]))
+    && (!item.without || !opts[item.without]);
+}
+
+function vendorTotal(id, items, data, opts) {
+  const meta = data.meta;
+  const vendor = data.vendors[id];
+  const bought = items.filter(i => isWanted(i, opts));
+  const priced = bought.filter(i => i.price !== null);
+  const goodsHT = sum(priced.map(i => lineHT(i, meta, vendor)));
+  const typed = (opts.shipping || {})[id];
+  const shippingRaw = bought.length === 0 ? 0 : typed === undefined ? vendor.shipping_eur : typed;
+  const shipping = shippingRaw === null ? 0 : shippingRaw;
+  let vat;
+  let fees = 0;
+  if (vendor.outside_eu) {
+    const groups = new Set(priced.map(i => i.group)).size;
+    const duty = goodsHT <= meta.duty_max_goods_eur ? meta.duty_eur : 0;
+    fees = groups * (duty + meta.handling_eur);
+    vat = (goodsHT + shipping) * meta.vat;
+  } else {
+    vat = goodsHT * meta.vat;
+  }
+  return { id, name: vendor.name, items, bought, goodsHT, shipping, shippingUnknown: shippingRaw === null, vat, fees, total: goodsHT + shipping + vat + fees };
+}
+
+function printCost(data, opts) {
+  const mode = data.print.modes[opts.printMode];
+  const jobs = data.print.jobs.filter(j => j.id === 'keycaps' || j.id === opts.case);
+  const printed = jobs.filter(j => isWanted(j, opts));
+  const raw = sum(printed.map(j => j.grams * mode.petg_per_g + j.tpu_grams * mode.tpu_per_g));
+  return { jobs, cost: printed.length ? Math.max(raw, mode.min_order) : 0 };
+}
+
+function compute(data, opts) {
+  const selected = data.items.filter(i => isSelected(i, opts));
+  const vendors = Object.keys(data.vendors)
+    .map(id => [id, selected.filter(i => i.vendor === id)])
+    .filter(([, items]) => items.length > 0)
+    .map(([id, items]) => vendorTotal(id, items, data, opts));
+  const print = printCost(data, opts);
+  const missing = [
+    ...selected.filter(i => i.price === null && isWanted(i, opts)).map(i => i.id),
+    ...vendors.filter(v => v.shippingUnknown).map(v => 'port:' + v.id),
+  ];
+  return { vendors, print, total: sum(vendors.map(v => v.total)) + print.cost, missing };
+}
+
+if (typeof module !== 'undefined') module.exports = { compute, lineHT, lineTTC, keyOf, isWanted };
+
+</script>
+<script>
+const DATA = {"meta": {"date": "2026-12-24", "usd_eur": 0.936496, "vat": 0.2, "duty_eur": 3, "duty_max_goods_eur": 150, "handling_eur": 2}, "vendors": {"lcsc": {"name": "LCSC", "place": "Chine", "outside_eu": true, "shipping_eur": 10.0, "shipping_verified": false}, "jlcpcb": {"name": "JLCPCB", "place": "Chine", "outside_eu": true, "shipping_eur": 8.31, "shipping_verified": true}, "k42": {"name": "42. Keebs", "place": "Tchéquie", "outside_eu": false, "shipping_eur": 8.88, "shipping_verified": true}, "kcs": {"name": "Keycapsss", "place": "Allemagne", "outside_eu": false, "shipping_eur": 8.9, "shipping_verified": true}, "gotronic": {"name": "GoTronic", "place": "France", "outside_eu": false, "shipping_eur": 4.5, "shipping_verified": true}, "djake": {"name": "3DJake", "place": "UE", "outside_eu": false, "shipping_eur": 6.9, "shipping_verified": true}}, "items": [{"id": "diode", "vendor": "lcsc", "lcsc": "C81598", "name": "Diode 1N4148W SOD-123", "ref": "ST/Semtech C81598", "url": "https://www.lcsc.com/product-detail/C81598.html", "need": 58, "qty": 100, "price": 0.0123, "currency": "USD", "group": "8541", "scenarios": ["lcsc"], "verified": true, "note": "Par lots de 50", "in_kit": true}, {"id": "socket", "vendor": "lcsc", "lcsc": "C41430893", "name": "Support hotswap MX", "ref": "CPG151101S11-16 C41430893", "url": "https://www.lcsc.com/product-detail/C41430893.html", "need": 58, "qty": 60, "price": 0.045, "currency": "USD", "group": "8536.50", "scenarios": ["lcsc"], "verified": true, "note": "2 de rechange", "in_kit": true}, {"id": "switch-tactile", "vendor": "lcsc", "lcsc": "C49234237", "name": "Switch MX brun (tactile 45 gf)", "ref": "CPG151101D06 C49234237", "url": "https://www.lcsc.com/product-detail/C49234237.html", "need": 58, "qty": 60, "price": 0.0917, "currency": "USD", "group": "8536.50", "scenarios": ["lcsc"], "verified": true, "note": "Bosse légère, 3 broches, clone MX", "switches": "tactile", "role": "switches"}, {"id": "switch", "vendor": "lcsc", "lcsc": "C49234236", "name": "Switch MX rouge (linéaire 45 gf)", "ref": "CPG151101D05 C49234236", "url": "https://www.lcsc.com/product-detail/C49234236.html", "need": 58, "qty": 60, "price": 0.0919, "currency": "USD", "group": "8536.50", "scenarios": ["lcsc"], "verified": true, "note": "3 broches, clone MX", "switches": "lineaire", "role": "switches"}, {"id": "jack", "vendor": "lcsc", "lcsc": "C18185602", "name": "Jack TRRS 3,5 mm 4 pôles", "ref": "PJ-320A-4P C18185602", "url": "https://www.lcsc.com/product-detail/C18185602.html", "need": 2, "qty": 10, "price": 0.056, "currency": "USD", "group": "8536.69", "scenarios": ["lcsc"], "verified": true, "note": "Minimum 10. Présenter à blanc avant de souder", "in_kit": true}, {"id": "reset", "vendor": "lcsc", "lcsc": "C54123269", "name": "Bouton reset 3×6 traversant", "ref": "TS1101DH C54123269", "url": "https://www.lcsc.com/product-detail/C54123269.html", "need": 2, "qty": 20, "price": 0.0373, "currency": "USD", "group": "8536.50", "scenarios": ["lcsc"], "verified": true, "note": "Minimum 20", "in_kit": true}, {"id": "pins", "vendor": "lcsc", "lcsc": "C2840012", "name": "Barrette mâle 1×12 pour la carte", "ref": "PZ254V-11-12P C2840012", "url": "https://www.lcsc.com/product-detail/C2840012.html", "need": 4, "qty": 5, "price": 0.0822, "currency": "USD", "group": "8536.69", "scenarios": ["lcsc"], "verified": true, "note": "2 par carte, minimum 5", "mount": "soudee"}, {"id": "pair-female", "vendor": "lcsc", "lcsc": "C2913793", "name": "Barrette femelle ronde 1×40, 3 mm", "ref": "MF254V-11-40-0540 C2913793", "url": "https://www.lcsc.com/product-detail/C2913793.html", "need": 2, "qty": 2, "price": 1.5307, "currency": "USD", "group": "8536.69", "scenarios": ["lcsc"], "verified": true, "note": "Côté PCB, à casser en morceaux de 12 (3 par barrette)", "mount": "demontable", "role": "sockets", "without": "oled"}, {"id": "pair-male", "vendor": "lcsc", "lcsc": "C9742", "name": "Barrette mâle ronde 1×40", "ref": "2.54-1*40P C9742", "url": "https://www.lcsc.com/product-detail/C9742.html", "need": 2, "qty": 2, "price": 0.8861, "currency": "USD", "group": "8536.69", "scenarios": ["lcsc"], "verified": true, "note": "Côté carte, broches de 0,5 mm, à casser en morceaux de 12", "mount": "demontable", "role": "sockets", "without": "oled"}, {"id": "sockets", "vendor": "lcsc", "lcsc": "C5156451", "name": "Support bas 1×12 pour la carte", "ref": "PM254-1-12-Z-3.0-C C5156451", "url": "https://www.lcsc.com/product-detail/C5156451.html", "need": 4, "qty": 4, "price": 0.5044, "currency": "USD", "group": "8536.69", "scenarios": ["lcsc"], "verified": true, "note": "2 par carte, 4,6 mm au-dessus du PCB", "mount": "demontable", "role": "sockets", "option": "oled"}, {"id": "oled", "vendor": "lcsc", "lcsc": "C5248081", "name": "Écran OLED 0,91\" 128×32 I2C", "ref": "HS91L02W2C01 C5248081", "url": "https://www.lcsc.com/product-detail/C5248081.html", "need": 2, "qty": 2, "price": 2.3098, "currency": "USD", "group": "8524", "scenarios": ["lcsc"], "option": "oled", "verified": true, "note": "Affiche la couche active", "role": "oled"}, {"id": "oledpins", "vendor": "lcsc", "lcsc": "C2691448", "name": "Barrette mâle 1×4 pour OLED", "ref": "PZ254V-11-04P C2691448", "url": "https://www.lcsc.com/product-detail/C2691448.html", "need": 2, "qty": 20, "price": 0.0261, "currency": "USD", "group": "8536.69", "scenarios": ["lcsc"], "option": "oled", "verified": true, "note": "Minimum 20"}, {"id": "oledsocket", "vendor": "lcsc", "lcsc": "C42163122", "name": "Support bas 1×4 pour OLED", "ref": "HC-PM254-5.0H-1x4PZ C42163122", "url": "https://www.lcsc.com/product-detail/C42163122.html", "need": 2, "qty": 5, "price": 0.1021, "currency": "USD", "group": "8536.69", "scenarios": ["lcsc"], "verified": true, "note": "5 mm : place l'écran au-dessus de la carte. Minimum 5", "option": "oled"}, {"id": "pcb", "vendor": "jlcpcb", "name": "PCB Lily58 Pro (lot de 5, 2 utilisés)", "ref": "gerbers/Lily58_Pro.zip", "url": "https://cart.jlcpcb.com/quote", "need": 2, "qty": 1, "price": 10.66, "currency": "EUR", "scenarios": ["lcsc"], "verified": true, "note": "2 couches, 1,6 mm, 142,5 × 106,5 mm", "group": "8534", "in_kit": true}, {"id": "plate", "vendor": "jlcpcb", "name": "Plaques switches FR4 (lot de 5, 2 utilisées)", "ref": "gerbers/Lily58_Pro_TOP.zip", "url": "https://cart.jlcpcb.com/quote", "need": 2, "qty": 1, "price": 10.66, "currency": "EUR", "scenarios": ["lcsc"], "verified": false, "note": "Prix supposé égal au PCB ; port un peu plus élevé à deux références", "group": "8534", "case": "ergo", "in_kit": true}, {"id": "kit", "vendor": "k42", "name": "Kit Lily58 Pro hotswap MX", "ref": "PCB, plaques, diodes, supports, jacks, reset, vis", "url": "https://42keebs.eu/shop/kits/pro-micro-based/lily58-pro-hotswap-split-ergo-50-kit/", "need": 1, "qty": 1, "price": 42.0, "currency": "EUR", "scenarios": ["ue"], "verified": true, "note": "Version noire en stock"}, {"id": "mcu-ue", "vendor": "k42", "name": "Contrôleur Frood RP2040", "ref": "USB-C, 4 Mo, noir", "url": "https://42keebs.eu/shop/parts/controllers/frood-rp2040-pro-micro-controller/", "need": 2, "qty": 2, "price": 13.2, "currency": "EUR", "scenarios": ["ue"], "verified": true, "note": "QMK : CONVERT_TO=rp2040_ce", "role": "mcu"}, {"id": "pins-ue", "vendor": "k42", "name": "Barrette mâle 1×12 pour la carte", "ref": "Offerte avec le Frood", "url": "https://42keebs.eu/shop/parts/controllers/frood-rp2040-pro-micro-controller/", "need": 4, "qty": 4, "price": 0, "currency": "EUR", "scenarios": ["ue"], "verified": true, "note": "2 par carte. Cocher « Include Standard Header Pins » sur la fiche", "role": "mcu", "mount": "soudee"}, {"id": "sockets-ue", "vendor": "k42", "name": "Supports bas et broches Mill-Max pour la carte", "ref": "Medium Profile Sockets + Pins (25)", "url": "https://42keebs.eu/shop/parts/components/controller-sockets-pins-mill-max-generic/", "need": 2, "qty": 2, "price": 4.8, "currency": "EUR", "scenarios": ["ue"], "verified": true, "note": "1 lot par carte, 4,55 mm au-dessus du PCB", "mount": "demontable", "role": "sockets"}, {"id": "gateron", "vendor": "k42", "name": "Switch Gateron Yellow (linéaire)", "ref": "KS-3X47", "url": "https://42keebs.eu/shop/switches/gateron/gateron-yellow-black-milky-switches/", "need": 58, "qty": 60, "price": 0.228, "currency": "EUR", "scenarios": ["ue"], "verified": true, "note": "2 de rechange", "switches": "lineaire", "role": "switches"}, {"id": "mcu-lcsc", "vendor": "kcs", "name": "Contrôleur RP2040 Pro Micro", "ref": "USB-C, 16 Mo, KC10264", "url": "https://keycapsss.com/RP2040-Pro-Micro-16MB-USB-C/KC10264", "need": 2, "qty": 2, "price": 9.9, "currency": "EUR", "scenarios": ["lcsc"], "verified": true, "note": "Brochage Pro Micro", "role": "mcu"}, {"id": "millmax", "vendor": "kcs", "name": "Broches Mill-Max pour la carte (sachet de 24)", "ref": "Ø 0,51 × 6,35 mm, dorées, KC10067_pins", "url": "https://keycapsss.com/Single-Row-Socket-Headers-or-Pins-Mill-Max-Series-315/KC10067-pins", "need": 2, "qty": 2, "price": 4.9, "currency": "EUR", "scenarios": ["lcsc"], "verified": true, "note": "Côté carte, 1 sachet par carte", "mount": "demontable", "role": "sockets", "option": "oled"}, {"id": "sunflower", "vendor": "kcs", "name": "Switch Durock Sunflower T1 (tactile), sachet de 10", "ref": "67 g, lubrifié, KC10138", "url": "https://keycapsss.com/switchestester/switches/179/durock-pom-tactile-switches-sunflower-t1", "need": 6, "qty": 6, "price": 6.0, "currency": "EUR", "scenarios": ["ue"], "verified": true, "note": "Bosse franche, 5 broches (trous présents sur le PCB)", "switches": "tactile", "role": "switches"}, {"id": "trrs", "vendor": "kcs", "name": "Câble TRRS 4 pôles, 30 cm", "ref": "KC10150", "url": "https://keycapsss.com/TRRS-Cable-4-pole-3.5mm-jack-30cm-12inch/KC10150-BK", "need": 1, "qty": 1, "price": 5.9, "currency": "EUR", "scenarios": ["lcsc", "ue"], "verified": true, "note": ""}, {"id": "feet", "vendor": "kcs", "name": "Patins adhésifs 15 × 2 mm (8)", "ref": "KC10108", "url": "https://keycapsss.com/Rubber-Feet-Bumpons/KC10108-15x2-BK", "need": 1, "qty": 1, "price": 2.0, "currency": "EUR", "scenarios": ["lcsc", "ue"], "verified": true, "note": ""}, {"id": "usb", "vendor": "gotronic", "name": "Câble USB-A vers USB-C, 1 m", "ref": "USB 2.0, code 49204", "url": "https://www.gotronic.fr/art-cordon-1-m-usbc-1m-33654.htm", "need": 1, "qty": 1, "price": 4.3, "currency": "EUR", "scenarios": ["lcsc", "ue"], "verified": true, "note": ""}, {"id": "oled-ue", "vendor": "gotronic", "name": "Écran OLED 0,91\" 128×32 I2C", "ref": "SSD1306, code 37632", "url": "https://www.gotronic.fr/art-afficheur-oled-0-91-sku21796-35038.htm", "need": 2, "qty": 2, "price": 8.9, "currency": "EUR", "scenarios": ["ue"], "verified": true, "note": "Affiche la couche active ; vérifier l'ordre des broches", "option": "oled", "role": "oled"}, {"id": "m2-sine", "vendor": "gotronic", "name": "Vis M2 × 5 (sachet de 10)", "ref": "Code 11598", "url": "https://www.gotronic.fr/cat-visserie-685.htm", "need": 1, "qty": 1, "price": 0.7, "currency": "EUR", "scenarios": ["lcsc", "ue"], "verified": true, "note": "", "case": "sine", "role": "m2"}, {"id": "m3-sine", "vendor": "gotronic", "name": "Vis M3 × 6 (sachet de 10)", "ref": "Code 11519", "url": "https://www.gotronic.fr/art-10-vis-acier-m3-6mm-6506.htm", "need": 2, "qty": 2, "price": 0.5, "currency": "EUR", "scenarios": ["lcsc", "ue"], "verified": true, "note": "14 nécessaires", "case": "sine"}, {"id": "m2-ergo", "vendor": "gotronic", "name": "Vis M2 × 5 (sachet de 10)", "ref": "Code 11598", "url": "https://www.gotronic.fr/cat-visserie-685.htm", "need": 4, "qty": 4, "price": 0.7, "currency": "EUR", "scenarios": ["lcsc", "ue"], "verified": true, "note": "32 nécessaires", "case": "ergo", "role": "m2"}, {"id": "ins-m2", "vendor": "djake", "name": "Inserts laiton M2 × 4 (lot de 70)", "ref": "ruthex", "url": "https://www.3djake.fr/ruthex/inserts-filetes-m2-lot-de-70", "need": 1, "qty": 1, "price": 8.99, "currency": "EUR", "scenarios": ["lcsc", "ue"], "verified": true, "note": "10 nécessaires", "case": "sine"}, {"id": "ins-m3", "vendor": "djake", "name": "Inserts laiton M3 × 5,7 (lot de 100)", "ref": "ruthex", "url": "https://www.3djake.fr/accessoires-dimprimantes-3d/inserts-filetes", "need": 1, "qty": 1, "price": 8.99, "currency": "EUR", "scenarios": ["lcsc", "ue"], "verified": true, "note": "14 nécessaires", "case": "sine"}], "boards": [{"name": "Frood RP2040", "tag": "Recommandé", "price": "13,20 €", "url": "https://42keebs.eu/shop/parts/controllers/frood-rp2040-pro-micro-controller/", "why": "Détection USB sur GPIO19 (choix automatique de la moitié maître), fusible, QMK et Vial documentés"}, {"name": "RP2040 Pro Micro 16 Mo", "tag": "Bon marché", "price": "9,90 €", "url": "https://keycapsss.com/RP2040-Pro-Micro-16MB-USB-C/KC10264", "why": "Plus de 10 en stock, même colis que le câble et les patins"}, {"name": "Pro Micro RP2040 TheKeebLab", "tag": "Le moins cher", "price": "7,00 €", "url": "https://www.thekeeblab.com/products/pro-micro-rp2040", "why": "4 Mo, expédié de France, port en plus"}, {"name": "0xCB Helios", "tag": "Haut de gamme", "price": "16,00 €", "url": "https://keycapsss.com/0xCB-Helios-Pro-Micro-Elite-C-compatible-MicroController-with-RP2040/KC10205-BK", "why": "Protection ESD, conception ouverte ; stock incertain au 24/12"}], "print": {"modes": {"filament": {"label": "Mon imprimante (filament seul)", "petg_per_g": 0.00996, "tpu_per_g": 0.03, "min_order": 0}, "service": {"label": "Service d'impression", "petg_per_g": 0.1, "tpu_per_g": 0.15, "min_order": 10}}, "jobs": [{"id": "keycaps", "name": "58 touches KLP Lamé MX", "grams": 85, "tpu_grams": 0, "license": "CC BY-SA 4.0", "url": "https://github.com/braindefender/KLP-Lame-Keycaps", "files": "Dossier STL/MX Stem + MX Size : Normal_Tilted ×24, Normal ×24, Normal_Homing ×2, Thumb ×6, 1.5U_Thumb_H ×2", "role": "print-keycaps"}, {"id": "sine", "name": "Boîtier incliné SineScire", "grams": 680, "tpu_grams": 5, "license": "CC BY-NC-SA 4.0", "url": "https://github.com/SineScire/LilyCase", "files": "TopHousing2mmWristrest L+R, BottomHousing L+R, SwitchPlate L+R, TagPlate ×2, Washer ×10, GasketMedium ×10 (TPU)", "role": "print-case"}, {"id": "ergo", "name": "Boîtier plat ergomechstore", "grams": 216, "tpu_grams": 0, "license": "CC0", "url": "https://github.com/ergomechstore/lily58-pro-fully-enclosed", "files": "left-side-case, right-side-case, bottom-plate ×2", "role": "print-case"}]}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => n.toLocaleString('fr-FR', {style: 'currency', currency: 'EUR'});
+const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+const SCENARIOS = {lcsc: 'LCSC + JLCPCB', ue: 'Kit UE'};
+const CONTROLS = {
+  switches: ['Switches', {tactile: 'Tactiles (dev)', lineaire: 'Linéaires'}],
+  mount: ['Carte', {demontable: 'Démontable', soudee: 'Soudée'}],
+  case: ['Boîtier', {sine: 'Incliné', ergo: 'Plat'}],
+  printMode: ['Impression', {filament: 'Mon imprimante', service: 'Prestataire'}],
+  oled: ['Écrans OLED', {non: 'Sans', oui: 'Avec'}],
+};
+const state = {scenario: 'lcsc', switches: 'tactile', mount: 'demontable', case: 'sine', printMode: 'filament', oled: 'non', shipping: {}, excluded: []};
+const STORE = 'lily58-achat';
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE)) || {};
+  const choices = {scenario: SCENARIOS, ...Object.fromEntries(Object.entries(CONTROLS).map(([k, [, c]]) => [k, c]))};
+  for (const [k, c] of Object.entries(choices)) if (Object.hasOwn(c, saved[k])) state[k] = saved[k];
+  if (Array.isArray(saved.excluded)) state.excluded = saved.excluded;
+  if (saved.shipping) state.shipping = saved.shipping;
+} catch { /* stockage indisponible : réglages par défaut */ }
+const wanted = entry => isWanted(entry, state);
+const tick = (id, keys, label, on) => `<label class="tick"><input type="checkbox" id="${esc(id)}" data-keys="${esc(keys.join(' '))}" aria-label="${esc(label)}"${on ? ' checked' : ''}></label>`;
+const result = scenario => compute(DATA, {...state, scenario, oled: state.oled === 'oui'});
+const total = (r, key) => r.vendors.reduce((a, v) => a + v[key], 0);
+
+function segments(name, choices) {
+  return Object.entries(choices).map(([value, label]) =>
+    `<label><input type="radio" name="${name}" value="${value}"${state[name] === value ? ' checked' : ''}><span>${esc(label)}</span></label>`).join('');
+}
+
+function renderCompare() {
+  const ids = Object.keys(SCENARIOS);
+  const rs = ids.map(result);
+  const best = Math.min(...rs.map(r => r.total));
+  // le kit est indivisible : la comparaison n'a de sens que si ses pièces sont toutes voulues, ou aucune
+  const kitParts = rs.flatMap(r => r.vendors.flatMap(v => v.items)).filter(i => i.in_kit || i.id === 'kit');
+  const comparable = new Set(kitParts.map(wanted)).size === 1;
+  const row = (label, fn) => `<tr><td>${label}</td>${rs.map(r => `<td>${fn(r)}</td>`).join('')}</tr>`;
+  $('compare').innerHTML = `<table class="cmp"><thead><tr><th><span class="mut">Tout compris, livré en France</span></th>${ids.map(i => `<th>${SCENARIOS[i]}</th>`).join('')}</tr></thead><tbody>
+    ${row('Composants HT', r => eur(total(r, 'goodsHT')))}
+    ${row('TVA', r => eur(total(r, 'vat')))}
+    ${row('Douane et traitement', r => eur(total(r, 'fees')))}
+    ${row('Port', r => `${eur(total(r, 'shipping'))}<small class="sub">${r.vendors.filter(v => v.bought.length).length} colis</small>`)}
+    ${row('Impression 3D', r => eur(r.print.cost))}
+    <tr class="tot"><td>Total TTC</td>${rs.map(r => {
+      const gap = r.total - best;
+      if (!comparable) return `<td>${eur(r.total)}</td>`;
+      return `<td class="${gap < .005 ? 'best' : ''}">${eur(r.total)}<span class="sub">${gap < .005 ? 'le moins cher' : '+ ' + eur(gap)}</span></td>`;
+    }).join('')}</tr></tbody></table>${comparable ? '' : '<p class="note">Les deux listes ne couvrent plus les mêmes pièces : le kit UE regroupe PCB, plaques, diodes, supports, jacks et boutons reset.</p>'}`;
+}
+
+function itemRow(item, vendor) {
+  const ht = lineHT(item, DATA.meta, vendor);
+  const ttc = lineTTC(item, DATA.meta, vendor);
+  const unit = item.price.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 4}) + (item.currency === 'USD' ? ' $' : ' €');
+  const on = wanted(item);
+  return `<tr class="${on ? '' : 'off'}"><td><div class="pick">${tick('t-' + item.id, [keyOf(item)], item.name, on)}<div class="body"><span class="n">${link(item.url, item.name)}</span>${item.verified ? '' : ' <span class="warn">estimé</span>'}<br>
+    <small>${esc(item.ref)}${item.note ? ' · ' + esc(item.note) : ''}</small><small class="mob">HT ${eur(ht)} + TVA ${eur(ttc - ht)}</small></div></div></td>
+    <td>${item.qty}</td><td class="opt">${unit}</td><td class="opt">${eur(ht)}</td><td class="opt">${eur(ttc - ht)}</td><td>${eur(ttc)}</td></tr>`;
+}
+
+function orderBlock(v) {
+  const info = DATA.vendors[v.id];
+  const empty = v.bought.length === 0;
+  const footer = empty ? '<span class="mut">Rien à commander ici, port non compté</span>' : `<label>Port <input type="number" min="0" step="0.01" id="p-${v.id}" data-vendor="${v.id}" value="${v.shipping.toFixed(2)}" aria-label="Port ${esc(info.name)}"> €</label>
+    ${info.shipping_verified ? '' : '<span class="warn">port à vérifier</span>'}
+    ${info.outside_eu ? `<span>TVA sur le port ${eur(v.shipping * DATA.meta.vat)}</span><span>Douane et traitement ${eur(v.fees)}</span>` : ''}`;
+  return `<section class="card order${empty ? ' empty' : ''}"><header><div class="pick">${tick('v-' + v.id, v.items.map(keyOf), 'Tout ' + info.name, !empty)}<h3>${esc(info.name)} <small>${esc(info.place)}</small></h3></div><b>${eur(v.total)}</b></header>
+    <table><tr><th>Composant</th><th>Qté</th><th class="opt">Prix unitaire</th><th class="opt">HT</th><th class="opt">TVA</th><th>TTC</th></tr>
+    ${v.items.map(i => itemRow(i, info)).join('')}</table>
+    <footer>${footer}</footer></section>`;
+}
+
+function renderPrint(r) {
+  const modes = DATA.print.modes;
+  const price = (j, m) => eur(j.grams * m.petg_per_g + j.tpu_grams * m.tpu_per_g);
+  $('print').innerHTML = `<table><tr><th>Modèle</th><th>PETG</th><th>Mon imprimante</th><th>Prestataire</th></tr>${DATA.print.jobs.map(j => {
+    const used = r.print.jobs.some(x => x.id === j.id);
+    const on = used && wanted(j);
+    return `<tr class="${on ? '' : 'off'}"><td><div class="pick">${used ? tick('j-' + j.id, [keyOf(j)], j.name, on) : '<span class="tick"></span>'}<div class="body"><span class="n">${link(j.url, j.name)}</span>${used ? '' : ' <small>non retenu</small>'}<br><small>${esc(j.license)} · ${esc(j.files)}</small></div></div></td>
+      <td>${j.grams} g</td><td>${price(j, modes.filament)}</td><td>${price(j, modes.service)}</td></tr>`;
+  }).join('')}</table>
+  <p style="padding:10px 16px;border-top:1px solid var(--border)"><small>Masses calculées sur le volume des STL (20 % de remplissage), à ± 30 %. Filament : 9,96 €/kg TTC (Polyfab3D), une bobine de 1 kg suffit. Prestataire : 0,10 €/g, minimum 10 € (Concept 3D).</small></p>`;
+}
+
+function render() {
+  const focused = document.activeElement.id;
+  renderCompare();
+  const r = result(state.scenario);
+  $('orders').innerHTML = r.vendors.map(orderBlock).join('');
+  renderPrint(r);
+  for (const v of r.vendors) $('v-' + v.id).indeterminate = v.bought.length > 0 && v.bought.length < v.items.length;
+  $('reset').hidden = state.excluded.length === 0;
+  if (focused && $(focused)) $(focused).focus({preventScroll: true});
+  try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* sans mémorisation */ }
+}
+
+const [year, month, day] = DATA.meta.date.split('-');
+$('date').textContent = `Prix relevés le ${day}/${month}/${year}, 1 $ = ${DATA.meta.usd_eur.toLocaleString('fr-FR', {maximumFractionDigits: 3})} €. Fabrication complète en partant de zéro.`;
+$('controls').innerHTML = Object.entries(CONTROLS).map(([name, [label, choices]]) =>
+  `<fieldset><legend>${esc(label)}</legend><div class="seg">${segments(name, choices)}</div></fieldset>`).join('');
+$('tabs').innerHTML = segments('scenario', SCENARIOS);
+$('boards').innerHTML = DATA.boards.map(b => `<tr><td><span class="n">${link(b.url, b.name)}</span><br><small>${esc(b.why)}</small></td><td>${esc(b.price)}</td></tr>`).join('');
+document.addEventListener('change', e => {
+  const {name, value, dataset, checked} = e.target;
+  if (dataset.keys) {
+    const keys = dataset.keys.split(' ');
+    state.excluded = state.excluded.filter(k => !keys.includes(k));
+    if (!checked) state.excluded.push(...new Set(keys));
+  } else if (dataset.vendor) state.shipping[dataset.vendor] = value === '' ? null : Number(value);
+  else state[name] = value;
+  render();
+});
+$('reset').addEventListener('click', () => { state.excluded = []; render(); });
+render();
+</script>
+</body>
+</html>

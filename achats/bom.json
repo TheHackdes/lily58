@@ -1,0 +1,729 @@
+{
+  "meta": {
+    "date": "2026-12-24",
+    "usd_eur": 0.936496,
+    "vat": 0.2,
+    "duty_eur": 3,
+    "duty_max_goods_eur": 150,
+    "handling_eur": 2
+  },
+  "vendors": {
+    "lcsc": {
+      "name": "LCSC",
+      "place": "Chine",
+      "outside_eu": true,
+      "shipping_eur": 10.0,
+      "shipping_verified": false
+    },
+    "jlcpcb": {
+      "name": "JLCPCB",
+      "place": "Chine",
+      "outside_eu": true,
+      "shipping_eur": 8.31,
+      "shipping_verified": true
+    },
+    "k42": {
+      "name": "42. Keebs",
+      "place": "Tchéquie",
+      "outside_eu": false,
+      "shipping_eur": 8.88,
+      "shipping_verified": true
+    },
+    "kcs": {
+      "name": "Keycapsss",
+      "place": "Allemagne",
+      "outside_eu": false,
+      "shipping_eur": 8.9,
+      "shipping_verified": true
+    },
+    "gotronic": {
+      "name": "GoTronic",
+      "place": "France",
+      "outside_eu": false,
+      "shipping_eur": 4.5,
+      "shipping_verified": true
+    },
+    "djake": {
+      "name": "3DJake",
+      "place": "UE",
+      "outside_eu": false,
+      "shipping_eur": 6.9,
+      "shipping_verified": true
+    }
+  },
+  "items": [
+    {
+      "id": "diode",
+      "vendor": "lcsc",
+      "lcsc": "C81598",
+      "name": "Diode 1N4148W SOD-123",
+      "ref": "ST/Semtech C81598",
+      "url": "https://www.lcsc.com/product-detail/C81598.html",
+      "need": 58,
+      "qty": 100,
+      "price": 0.0123,
+      "currency": "USD",
+      "group": "8541",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "Par lots de 50",
+      "in_kit": true
+    },
+    {
+      "id": "socket",
+      "vendor": "lcsc",
+      "lcsc": "C41430893",
+      "name": "Support hotswap MX",
+      "ref": "CPG151101S11-16 C41430893",
+      "url": "https://www.lcsc.com/product-detail/C41430893.html",
+      "need": 58,
+      "qty": 60,
+      "price": 0.045,
+      "currency": "USD",
+      "group": "8536.50",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "2 de rechange",
+      "in_kit": true
+    },
+    {
+      "id": "switch-tactile",
+      "vendor": "lcsc",
+      "lcsc": "C49234237",
+      "name": "Switch MX brun (tactile 45 gf)",
+      "ref": "CPG151101D06 C49234237",
+      "url": "https://www.lcsc.com/product-detail/C49234237.html",
+      "need": 58,
+      "qty": 60,
+      "price": 0.0917,
+      "currency": "USD",
+      "group": "8536.50",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "Bosse légère, 3 broches, clone MX",
+      "switches": "tactile",
+      "role": "switches"
+    },
+    {
+      "id": "switch",
+      "vendor": "lcsc",
+      "lcsc": "C49234236",
+      "name": "Switch MX rouge (linéaire 45 gf)",
+      "ref": "CPG151101D05 C49234236",
+      "url": "https://www.lcsc.com/product-detail/C49234236.html",
+      "need": 58,
+      "qty": 60,
+      "price": 0.0919,
+      "currency": "USD",
+      "group": "8536.50",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "3 broches, clone MX",
+      "switches": "lineaire",
+      "role": "switches"
+    },
+    {
+      "id": "jack",
+      "vendor": "lcsc",
+      "lcsc": "C18185602",
+      "name": "Jack TRRS 3,5 mm 4 pôles",
+      "ref": "PJ-320A-4P C18185602",
+      "url": "https://www.lcsc.com/product-detail/C18185602.html",
+      "need": 2,
+      "qty": 10,
+      "price": 0.056,
+      "currency": "USD",
+      "group": "8536.69",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "Minimum 10. Présenter à blanc avant de souder",
+      "in_kit": true
+    },
+    {
+      "id": "reset",
+      "vendor": "lcsc",
+      "lcsc": "C54123269",
+      "name": "Bouton reset 3×6 traversant",
+      "ref": "TS1101DH C54123269",
+      "url": "https://www.lcsc.com/product-detail/C54123269.html",
+      "need": 2,
+      "qty": 20,
+      "price": 0.0373,
+      "currency": "USD",
+      "group": "8536.50",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "Minimum 20",
+      "in_kit": true
+    },
+    {
+      "id": "pins",
+      "vendor": "lcsc",
+      "lcsc": "C2840012",
+      "name": "Barrette mâle 1×12 pour la carte",
+      "ref": "PZ254V-11-12P C2840012",
+      "url": "https://www.lcsc.com/product-detail/C2840012.html",
+      "need": 4,
+      "qty": 5,
+      "price": 0.0822,
+      "currency": "USD",
+      "group": "8536.69",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "2 par carte, minimum 5",
+      "mount": "soudee"
+    },
+    {
+      "id": "pair-female",
+      "vendor": "lcsc",
+      "lcsc": "C2913793",
+      "name": "Barrette femelle ronde 1×40, 3 mm",
+      "ref": "MF254V-11-40-0540 C2913793",
+      "url": "https://www.lcsc.com/product-detail/C2913793.html",
+      "need": 2,
+      "qty": 2,
+      "price": 1.5307,
+      "currency": "USD",
+      "group": "8536.69",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "Côté PCB, à casser en morceaux de 12 (3 par barrette)",
+      "mount": "demontable",
+      "role": "sockets",
+      "without": "oled"
+    },
+    {
+      "id": "pair-male",
+      "vendor": "lcsc",
+      "lcsc": "C9742",
+      "name": "Barrette mâle ronde 1×40",
+      "ref": "2.54-1*40P C9742",
+      "url": "https://www.lcsc.com/product-detail/C9742.html",
+      "need": 2,
+      "qty": 2,
+      "price": 0.8861,
+      "currency": "USD",
+      "group": "8536.69",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "Côté carte, broches de 0,5 mm, à casser en morceaux de 12",
+      "mount": "demontable",
+      "role": "sockets",
+      "without": "oled"
+    },
+    {
+      "id": "sockets",
+      "vendor": "lcsc",
+      "lcsc": "C5156451",
+      "name": "Support bas 1×12 pour la carte",
+      "ref": "PM254-1-12-Z-3.0-C C5156451",
+      "url": "https://www.lcsc.com/product-detail/C5156451.html",
+      "need": 4,
+      "qty": 4,
+      "price": 0.5044,
+      "currency": "USD",
+      "group": "8536.69",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "2 par carte, 4,6 mm au-dessus du PCB",
+      "mount": "demontable",
+      "role": "sockets",
+      "option": "oled"
+    },
+    {
+      "id": "oled",
+      "vendor": "lcsc",
+      "lcsc": "C5248081",
+      "name": "Écran OLED 0,91\" 128×32 I2C",
+      "ref": "HS91L02W2C01 C5248081",
+      "url": "https://www.lcsc.com/product-detail/C5248081.html",
+      "need": 2,
+      "qty": 2,
+      "price": 2.3098,
+      "currency": "USD",
+      "group": "8524",
+      "scenarios": [
+        "lcsc"
+      ],
+      "option": "oled",
+      "verified": true,
+      "note": "Affiche la couche active",
+      "role": "oled"
+    },
+    {
+      "id": "oledpins",
+      "vendor": "lcsc",
+      "lcsc": "C2691448",
+      "name": "Barrette mâle 1×4 pour OLED",
+      "ref": "PZ254V-11-04P C2691448",
+      "url": "https://www.lcsc.com/product-detail/C2691448.html",
+      "need": 2,
+      "qty": 20,
+      "price": 0.0261,
+      "currency": "USD",
+      "group": "8536.69",
+      "scenarios": [
+        "lcsc"
+      ],
+      "option": "oled",
+      "verified": true,
+      "note": "Minimum 20"
+    },
+    {
+      "id": "oledsocket",
+      "vendor": "lcsc",
+      "lcsc": "C42163122",
+      "name": "Support bas 1×4 pour OLED",
+      "ref": "HC-PM254-5.0H-1x4PZ C42163122",
+      "url": "https://www.lcsc.com/product-detail/C42163122.html",
+      "need": 2,
+      "qty": 5,
+      "price": 0.1021,
+      "currency": "USD",
+      "group": "8536.69",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "5 mm : place l'écran au-dessus de la carte. Minimum 5",
+      "option": "oled"
+    },
+    {
+      "id": "pcb",
+      "vendor": "jlcpcb",
+      "name": "PCB Lily58 Pro (lot de 5, 2 utilisés)",
+      "ref": "gerbers/Lily58_Pro.zip",
+      "url": "https://cart.jlcpcb.com/quote",
+      "need": 2,
+      "qty": 1,
+      "price": 10.66,
+      "currency": "EUR",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "2 couches, 1,6 mm, 142,5 × 106,5 mm",
+      "group": "8534",
+      "in_kit": true
+    },
+    {
+      "id": "plate",
+      "vendor": "jlcpcb",
+      "name": "Plaques switches FR4 (lot de 5, 2 utilisées)",
+      "ref": "gerbers/Lily58_Pro_TOP.zip",
+      "url": "https://cart.jlcpcb.com/quote",
+      "need": 2,
+      "qty": 1,
+      "price": 10.66,
+      "currency": "EUR",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": false,
+      "note": "Prix supposé égal au PCB ; port un peu plus élevé à deux références",
+      "group": "8534",
+      "case": "ergo",
+      "in_kit": true
+    },
+    {
+      "id": "kit",
+      "vendor": "k42",
+      "name": "Kit Lily58 Pro hotswap MX",
+      "ref": "PCB, plaques, diodes, supports, jacks, reset, vis",
+      "url": "https://42keebs.eu/shop/kits/pro-micro-based/lily58-pro-hotswap-split-ergo-50-kit/",
+      "need": 1,
+      "qty": 1,
+      "price": 42.0,
+      "currency": "EUR",
+      "scenarios": [
+        "ue"
+      ],
+      "verified": true,
+      "note": "Version noire en stock"
+    },
+    {
+      "id": "mcu-ue",
+      "vendor": "k42",
+      "name": "Contrôleur Frood RP2040",
+      "ref": "USB-C, 4 Mo, noir",
+      "url": "https://42keebs.eu/shop/parts/controllers/frood-rp2040-pro-micro-controller/",
+      "need": 2,
+      "qty": 2,
+      "price": 13.2,
+      "currency": "EUR",
+      "scenarios": [
+        "ue"
+      ],
+      "verified": true,
+      "note": "QMK : CONVERT_TO=rp2040_ce",
+      "role": "mcu"
+    },
+    {
+      "id": "pins-ue",
+      "vendor": "k42",
+      "name": "Barrette mâle 1×12 pour la carte",
+      "ref": "Offerte avec le Frood",
+      "url": "https://42keebs.eu/shop/parts/controllers/frood-rp2040-pro-micro-controller/",
+      "need": 4,
+      "qty": 4,
+      "price": 0,
+      "currency": "EUR",
+      "scenarios": [
+        "ue"
+      ],
+      "verified": true,
+      "note": "2 par carte. Cocher « Include Standard Header Pins » sur la fiche",
+      "role": "mcu",
+      "mount": "soudee"
+    },
+    {
+      "id": "sockets-ue",
+      "vendor": "k42",
+      "name": "Supports bas et broches Mill-Max pour la carte",
+      "ref": "Medium Profile Sockets + Pins (25)",
+      "url": "https://42keebs.eu/shop/parts/components/controller-sockets-pins-mill-max-generic/",
+      "need": 2,
+      "qty": 2,
+      "price": 4.8,
+      "currency": "EUR",
+      "scenarios": [
+        "ue"
+      ],
+      "verified": true,
+      "note": "1 lot par carte, 4,55 mm au-dessus du PCB",
+      "mount": "demontable",
+      "role": "sockets"
+    },
+    {
+      "id": "gateron",
+      "vendor": "k42",
+      "name": "Switch Gateron Yellow (linéaire)",
+      "ref": "KS-3X47",
+      "url": "https://42keebs.eu/shop/switches/gateron/gateron-yellow-black-milky-switches/",
+      "need": 58,
+      "qty": 60,
+      "price": 0.228,
+      "currency": "EUR",
+      "scenarios": [
+        "ue"
+      ],
+      "verified": true,
+      "note": "2 de rechange",
+      "switches": "lineaire",
+      "role": "switches"
+    },
+    {
+      "id": "mcu-lcsc",
+      "vendor": "kcs",
+      "name": "Contrôleur RP2040 Pro Micro",
+      "ref": "USB-C, 16 Mo, KC10264",
+      "url": "https://keycapsss.com/RP2040-Pro-Micro-16MB-USB-C/KC10264",
+      "need": 2,
+      "qty": 2,
+      "price": 9.9,
+      "currency": "EUR",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "Brochage Pro Micro",
+      "role": "mcu"
+    },
+    {
+      "id": "millmax",
+      "vendor": "kcs",
+      "name": "Broches Mill-Max pour la carte (sachet de 24)",
+      "ref": "Ø 0,51 × 6,35 mm, dorées, KC10067_pins",
+      "url": "https://keycapsss.com/Single-Row-Socket-Headers-or-Pins-Mill-Max-Series-315/KC10067-pins",
+      "need": 2,
+      "qty": 2,
+      "price": 4.9,
+      "currency": "EUR",
+      "scenarios": [
+        "lcsc"
+      ],
+      "verified": true,
+      "note": "Côté carte, 1 sachet par carte",
+      "mount": "demontable",
+      "role": "sockets",
+      "option": "oled"
+    },
+    {
+      "id": "sunflower",
+      "vendor": "kcs",
+      "name": "Switch Durock Sunflower T1 (tactile), sachet de 10",
+      "ref": "67 g, lubrifié, KC10138",
+      "url": "https://keycapsss.com/switchestester/switches/179/durock-pom-tactile-switches-sunflower-t1",
+      "need": 6,
+      "qty": 6,
+      "price": 6.0,
+      "currency": "EUR",
+      "scenarios": [
+        "ue"
+      ],
+      "verified": true,
+      "note": "Bosse franche, 5 broches (trous présents sur le PCB)",
+      "switches": "tactile",
+      "role": "switches"
+    },
+    {
+      "id": "trrs",
+      "vendor": "kcs",
+      "name": "Câble TRRS 4 pôles, 30 cm",
+      "ref": "KC10150",
+      "url": "https://keycapsss.com/TRRS-Cable-4-pole-3.5mm-jack-30cm-12inch/KC10150-BK",
+      "need": 1,
+      "qty": 1,
+      "price": 5.9,
+      "currency": "EUR",
+      "scenarios": [
+        "lcsc",
+        "ue"
+      ],
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "feet",
+      "vendor": "kcs",
+      "name": "Patins adhésifs 15 × 2 mm (8)",
+      "ref": "KC10108",
+      "url": "https://keycapsss.com/Rubber-Feet-Bumpons/KC10108-15x2-BK",
+      "need": 1,
+      "qty": 1,
+      "price": 2.0,
+      "currency": "EUR",
+      "scenarios": [
+        "lcsc",
+        "ue"
+      ],
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "usb",
+      "vendor": "gotronic",
+      "name": "Câble USB-A vers USB-C, 1 m",
+      "ref": "USB 2.0, code 49204",
+      "url": "https://www.gotronic.fr/art-cordon-1-m-usbc-1m-33654.htm",
+      "need": 1,
+      "qty": 1,
+      "price": 4.3,
+      "currency": "EUR",
+      "scenarios": [
+        "lcsc",
+        "ue"
+      ],
+      "verified": true,
+      "note": ""
+    },
+    {
+      "id": "oled-ue",
+      "vendor": "gotronic",
+      "name": "Écran OLED 0,91\" 128×32 I2C",
+      "ref": "SSD1306, code 37632",
+      "url": "https://www.gotronic.fr/art-afficheur-oled-0-91-sku21796-35038.htm",
+      "need": 2,
+      "qty": 2,
+      "price": 8.9,
+      "currency": "EUR",
+      "scenarios": [
+        "ue"
+      ],
+      "verified": true,
+      "note": "Affiche la couche active ; vérifier l'ordre des broches",
+      "option": "oled",
+      "role": "oled"
+    },
+    {
+      "id": "m2-sine",
+      "vendor": "gotronic",
+      "name": "Vis M2 × 5 (sachet de 10)",
+      "ref": "Code 11598",
+      "url": "https://www.gotronic.fr/cat-visserie-685.htm",
+      "need": 1,
+      "qty": 1,
+      "price": 0.7,
+      "currency": "EUR",
+      "scenarios": [
+        "lcsc",
+        "ue"
+      ],
+      "verified": true,
+      "note": "",
+      "case": "sine",
+      "role": "m2"
+    },
+    {
+      "id": "m3-sine",
+      "vendor": "gotronic",
+      "name": "Vis M3 × 6 (sachet de 10)",
+      "ref": "Code 11519",
+      "url": "https://www.gotronic.fr/art-10-vis-acier-m3-6mm-6506.htm",
+      "need": 2,
+      "qty": 2,
+      "price": 0.5,
+      "currency": "EUR",
+      "scenarios": [
+        "lcsc",
+        "ue"
+      ],
+      "verified": true,
+      "note": "14 nécessaires",
+      "case": "sine"
+    },
+    {
+      "id": "m2-ergo",
+      "vendor": "gotronic",
+      "name": "Vis M2 × 5 (sachet de 10)",
+      "ref": "Code 11598",
+      "url": "https://www.gotronic.fr/cat-visserie-685.htm",
+      "need": 4,
+      "qty": 4,
+      "price": 0.7,
+      "currency": "EUR",
+      "scenarios": [
+        "lcsc",
+        "ue"
+      ],
+      "verified": true,
+      "note": "32 nécessaires",
+      "case": "ergo",
+      "role": "m2"
+    },
+    {
+      "id": "ins-m2",
+      "vendor": "djake",
+      "name": "Inserts laiton M2 × 4 (lot de 70)",
+      "ref": "ruthex",
+      "url": "https://www.3djake.fr/ruthex/inserts-filetes-m2-lot-de-70",
+      "need": 1,
+      "qty": 1,
+      "price": 8.99,
+      "currency": "EUR",
+      "scenarios": [
+        "lcsc",
+        "ue"
+      ],
+      "verified": true,
+      "note": "10 nécessaires",
+      "case": "sine"
+    },
+    {
+      "id": "ins-m3",
+      "vendor": "djake",
+      "name": "Inserts laiton M3 × 5,7 (lot de 100)",
+      "ref": "ruthex",
+      "url": "https://www.3djake.fr/accessoires-dimprimantes-3d/inserts-filetes",
+      "need": 1,
+      "qty": 1,
+      "price": 8.99,
+      "currency": "EUR",
+      "scenarios": [
+        "lcsc",
+        "ue"
+      ],
+      "verified": true,
+      "note": "14 nécessaires",
+      "case": "sine"
+    }
+  ],
+  "boards": [
+    {
+      "name": "Frood RP2040",
+      "tag": "Recommandé",
+      "price": "13,20 €",
+      "url": "https://42keebs.eu/shop/parts/controllers/frood-rp2040-pro-micro-controller/",
+      "why": "Détection USB sur GPIO19 (choix automatique de la moitié maître), fusible, QMK et Vial documentés"
+    },
+    {
+      "name": "RP2040 Pro Micro 16 Mo",
+      "tag": "Bon marché",
+      "price": "9,90 €",
+      "url": "https://keycapsss.com/RP2040-Pro-Micro-16MB-USB-C/KC10264",
+      "why": "Plus de 10 en stock, même colis que le câble et les patins"
+    },
+    {
+      "name": "Pro Micro RP2040 TheKeebLab",
+      "tag": "Le moins cher",
+      "price": "7,00 €",
+      "url": "https://www.thekeeblab.com/products/pro-micro-rp2040",
+      "why": "4 Mo, expédié de France, port en plus"
+    },
+    {
+      "name": "0xCB Helios",
+      "tag": "Haut de gamme",
+      "price": "16,00 €",
+      "url": "https://keycapsss.com/0xCB-Helios-Pro-Micro-Elite-C-compatible-MicroController-with-RP2040/KC10205-BK",
+      "why": "Protection ESD, conception ouverte ; stock incertain au 24/12"
+    }
+  ],
+  "print": {
+    "modes": {
+      "filament": {
+        "label": "Mon imprimante (filament seul)",
+        "petg_per_g": 0.00996,
+        "tpu_per_g": 0.03,
+        "min_order": 0
+      },
+      "service": {
+        "label": "Service d'impression",
+        "petg_per_g": 0.1,
+        "tpu_per_g": 0.15,
+        "min_order": 10
+      }
+    },
+    "jobs": [
+      {
+        "id": "keycaps",
+        "name": "58 touches KLP Lamé MX",
+        "grams": 85,
+        "tpu_grams": 0,
+        "license": "CC BY-SA 4.0",
+        "url": "https://github.com/braindefender/KLP-Lame-Keycaps",
+        "files": "Dossier STL/MX Stem + MX Size : Normal_Tilted ×24, Normal ×24, Normal_Homing ×2, Thumb ×6, 1.5U_Thumb_H ×2",
+        "role": "print-keycaps"
+      },
+      {
+        "id": "sine",
+        "name": "Boîtier incliné SineScire",
+        "grams": 680,
+        "tpu_grams": 5,
+        "license": "CC BY-NC-SA 4.0",
+        "url": "https://github.com/SineScire/LilyCase",
+        "files": "TopHousing2mmWristrest L+R, BottomHousing L+R, SwitchPlate L+R, TagPlate ×2, Washer ×10, GasketMedium ×10 (TPU)",
+        "role": "print-case"
+      },
+      {
+        "id": "ergo",
+        "name": "Boîtier plat ergomechstore",
+        "grams": 216,
+        "tpu_grams": 0,
+        "license": "CC0",
+        "url": "https://github.com/ergomechstore/lily58-pro-fully-enclosed",
+        "files": "left-side-case, right-side-case, bottom-plate ×2",
+        "role": "print-case"
+      }
+    ]
+  }
+}

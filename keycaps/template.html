@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lily58 : quel capuchon sur quelle touche</title>
+<style>
+/* Tokens repris de Fluid Functionalism (github.com/mickadesign/fluid-functionalism) */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FAFAFA,#171717);--card:light-dark(#FFF,#252525);--muted:light-dark(#F4F4F5,#1E1E1E);
+  --fg:light-dark(#171717,#F5F5F5);--mut:light-dark(#686868,#A3A3A3);
+  --border:color-mix(in oklab,var(--fg) 12%,transparent);--accent:#6B97FF;
+  --lettre:light-dark(#CFE0FF,#2B4272);--lettre2:light-dark(#A9C6FF,#3A5BA0);--repere:light-dark(#2F62D9,#8FB2FF);
+  --bord:light-dark(#E2E2E5,#3D3D42);--haut:light-dark(#BFE6D2,#27553F);--pouce:light-dark(#FFDDB3,#6B4617);
+  --sh:rgb(0 0 0/.06);--shadow:0 0 0 1px var(--sh),0 1px 1px -.5px var(--sh),0 3px 3px -1.5px var(--sh)}
+@media (prefers-color-scheme:dark){:root{--shadow:inset 0 0 0 1px rgb(255 255 255/.07),0 2px 4px rgb(0 0 0/.2)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,"Inter Variable",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1120px;margin:0 auto;padding:36px 20px 64px}
+h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.02em}
+h2{margin:40px 0 12px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}small,.mut{color:var(--mut)}small{font-size:12.5px}
+a{color:inherit;text-decoration-color:var(--border);text-underline-offset:3px}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border-radius:12px;box-shadow:var(--shadow)}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.board{padding:20px}
+.halves{display:flex;gap:12px 28px}.halves svg{flex:1;min-width:0;display:block;overflow:visible}
+.key{cursor:pointer;outline:none;transition:opacity .12s}
+.key .cap{stroke:color-mix(in oklab,var(--fg) 18%,transparent);stroke-width:.35}
+.key text{fill:var(--fg);text-anchor:middle;font-weight:600}.key .code{font-weight:500;opacity:.68}
+.key .high{stroke:var(--fg);stroke-width:1;stroke-linecap:round;opacity:.62}
+.key:focus-visible .cap{stroke:var(--accent);stroke-width:1.1}
+.T7 .cap{fill:var(--lettre)}.S .cap,.H .cap{fill:var(--lettre2)}.R4 .cap{fill:var(--haut)}.D7 .cap,.D .cap{fill:var(--bord)}.P .cap,.G .cap{fill:var(--pouce)}
+.H circle{fill:var(--repere)}
+.halves.on .key:not(.same){opacity:.28}
+.info{display:grid;grid-template-columns:120px 1fr;gap:4px 18px;align-items:center;min-height:96px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.info img{width:120px;height:92px;object-fit:contain}.info b{font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;color:var(--mut);font-size:12.5px}
+.legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:14px;height:14px;border-radius:4px}
+.legend svg{width:18px;height:18px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;text-align:left;vertical-align:middle;border-top:1px solid var(--border)}
+thead th{border-top:0;font-weight:500;color:var(--mut);font-size:12.5px}
+tbody tr:hover{background:color-mix(in oklab,var(--fg) 4%,transparent)}
+td img{display:block;width:84px;height:64px;object-fit:contain}
+td.n,th.n{text-align:right;font-weight:600;white-space:nowrap}thead th.n{font-weight:500}
+.tag{display:inline-block;min-width:30px;margin-right:8px;padding:1px 6px;border-radius:5px;text-align:center;font-size:12px;font-weight:600}
+.tag.T7{background:var(--lettre)}.tag.R4{background:var(--haut)}.tag.S,.tag.H{background:var(--lettre2)}.tag.D7,.tag.D{background:var(--bord)}.tag.P,.tag.G{background:var(--pouce)}
+td .name{font-weight:550;white-space:nowrap}td small{display:block}
+.keys b{font-weight:500;color:var(--mut)}
+.dl{white-space:nowrap}
+tfoot td{font-weight:600}
+.set th,.set td{width:30%}.set th:first-child,.set td:first-child{width:40%}
+@media (max-width:760px){.set tbody td{width:auto!important}.set tbody tr{grid-template-columns:1fr 1fr!important}.set tbody td:first-child{grid-column:1/3;grid-row:auto!important;font-weight:550}.set tbody td{overflow-wrap:anywhere}.set tbody td:nth-child(2)::before{content:"Buse 0,2";display:block;color:var(--mut);font-size:12px}.set tbody td:nth-child(3)::before{content:"Buse 0,4";display:block;color:var(--mut);font-size:12px}.set small{font-weight:400}
+  main{padding:24px 14px 48px}.board{padding:14px}.halves{flex-direction:column}.info{grid-template-columns:92px 1fr}.info img{width:92px}
+  thead{display:none}table,tbody,tfoot{display:block}tbody tr{display:grid;grid-template-columns:92px 1fr auto auto;gap:2px 12px;padding:12px 14px;border-top:1px solid var(--border)}
+  tbody tr:first-child{border-top:0}tbody td{border:0;padding:0}tbody td:first-child{grid-row:1/4}tbody td.keys,tbody td.pose{grid-column:2/5}tbody td.dl{grid-column:2/5;padding:8px 0}
+  tfoot tr{display:flex;justify-content:space-between}tfoot td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div><h1>Quel capuchon sur quelle touche</h1>
+      <p class="mut">Lily58, disposition Optimot. Clique sur une touche pour voir son modèle CLP en 3D. Switchs à tige en croix (MX) uniquement.</p></div>
+  </div>
+
+  <div class="card board">
+    <div class="halves" id="halves"></div>
+    <div class="info" id="info"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--lettre2)"></i>Repos, 0°</span>
+    <span><i style="background:var(--lettre)"></i>Lettres, 7°</span>
+    <span><i style="background:var(--haut)"></i>Rangée du haut, 14° R4</span>
+    <span><i style="background:var(--bord)"></i>Bords</span>
+    <span><i style="background:var(--pouce)"></i>Pouces</span>
+    <span><svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="4" fill="var(--bord)"/><path d="M5 4h8" stroke="var(--fg)" stroke-width="1.6" stroke-linecap="round" opacity=".62"/></svg>Trait : côté le plus haut du capuchon</span>
+  </div>
+
+  <h2>Récapitulatif à imprimer</h2>
+  <div class="card"><table>
+    <thead><tr><th></th><th>Modèle</th><th class="n">Angle</th><th class="n">Nombre</th><th>Touches</th><th>Sens de pose</th><th>Fichier</th></tr></thead>
+    <tbody id="recap"></tbody>
+    <tfoot><tr><td></td><td>Total</td><td></td><td class="n" id="total"></td><td></td><td></td><td></td></tr></tfoot>
+  </table></div>
+
+  <h2>Réglages d'impression, Centauri Carbon 2</h2>
+  <div class="card"><table class="set">
+    <thead><tr><th>Réglage ElegooSlicer</th><th>Buse 0,2 (conseillée)</th><th>Buse 0,4</th></tr></thead>
+    <tbody>
+      <tr><td>Profil de départ</td><td>0.08mm Optimal @Elegoo CC2 0.2 nozzle</td><td>0.12mm Fine @Elegoo CC2 0.4 nozzle</td></tr>
+      <tr><td>Hauteur de couche<small>La finesse compte surtout sous le doigt.</small></td><td>0,08 mm</td><td>0,10 mm</td></tr>
+      <tr><td>Filament<small>Valeurs du profil Elegoo PLA. Le mat est rugueux, le soie glisse.</small></td><td>PLA normal, 210 °C, plateau 60 °C</td><td>PLA normal, 210 °C, plateau 60 °C</td></tr>
+      <tr><td>Orientation<small>Dessus tourné vers le haut, tige vers le support. Jamais à plat.</small></td><td>Debout à 70° sur un côté</td><td>Debout à 70° sur un côté</td></tr>
+      <tr><td>Supports<small>Bloque-les à l'intérieur de la croix.</small></td><td>Activés, normal (auto)</td><td>Activés, normal (auto)</td></tr>
+      <tr><td>Distance Z du support<small>Sinon le bord s'affaisse et touche le switch.</small></td><td>0,08 mm</td><td>0,10 mm</td></tr>
+      <tr><td>Bordure<small>Le capuchon ne repose que sur une arête.</small></td><td>Extérieure, 5 mm</td><td>Extérieure, 5 mm</td></tr>
+      <tr><td>Parois</td><td>4</td><td>3</td></tr>
+      <tr><td>Remplissage<small>Pièce très fine, presque rien en plus.</small></td><td>100 %</td><td>100 %</td></tr>
+      <tr><td>Paroi extérieure et dessus<small>Le profil est à 160 mm/s.</small></td><td>40 mm/s</td><td>40 mm/s</td></tr>
+      <tr><td>Paroi intérieure et remplissage</td><td>60 mm/s</td><td>60 mm/s</td></tr>
+      <tr><td>Ventilateur</td><td>100 % dès la 2e couche</td><td>100 % dès la 2e couche</td></tr>
+      <tr><td>Temps minimum par couche<small>Imprime 6 à 10 capuchons ensemble.</small></td><td>10 s</td><td>10 s</td></tr>
+      <tr><td>Couture<small>Pas sous le doigt.</small></td><td>Peinte sur le bord côté support</td><td>Peinte sur le bord côté support</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:12px">Croix trop serrée : baisse le débit de 2 %, ou gratte l'intérieur. Croix trop lâche : augmente-le de 2 %. Ne change jamais l'échelle du modèle.</p>
+  <p style="margin-top:8px"><small>Buse, angle, supports et filament : <a href="https://github.com/vvhg1/clp-keycaps#how-to-print" target="_blank" rel="noopener">conseils de CLP</a>. Vitesses, distances et temps : point de départ à valider sur un capuchon d'essai.</small></p>
+
+  <h2>Avant d'imprimer le reste</h2>
+  <p>Essaie d'abord un exemplaire de chaque modèle, avec ceux que tu as déjà. Vérifie que la tige entre sans forcer et que la grande touche ne frotte ni sur sa voisine ni sur ton boîtier. Les capuchons n'ont pas de lettres.</p>
+  <p style="margin-top:20px"><small>Modèles : <a href="https://github.com/vvhg1/clp-keycaps" target="_blank" rel="noopener">CLP par vvhg1</a>, licence GPL v3. Positions des touches lues dans le <a href="https://github.com/kata0510/Lily58" target="_blank" rel="noopener">PCB Lily58 Pro</a>.</small></p>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const COTE = {g: 'gauche', d: 'droite'};
+
+const inclinaison = m => m.angle ? `inclinée à ${m.angle}°` : 'non inclinée';
+
+function pose(t) {
+  if (['R4', 'T7', 'D7'].includes(t.m)) return t.i ? 'Tournée de 180° : bord haut vers toi.' : "Bord haut vers l'écran.";
+  return DATA.modeles[t.m].pose;
+}
+
+function cle(t, n) {
+  const w = t.m === 'G' ? 27.5 : 18, h = 18;
+  // la touche de pouce intérieure est tournée sur le PCB : son bout bas part vers la paume
+  const angle = t.m === 'G' ? (t.c === 'd' ? 60 : 120) : 0;
+  const haut = ['R4', 'T7', 'D7', 'P'].includes(t.m) ? `<path class="high" d="M-4.5 ${t.i ? 6.8 : -6.8}h9"/>`
+    : t.m === 'G' ? '<path class="high" d="M-11.2 -4.5v9"/>' : '';
+  const taille = t.l.length > 5 ? 3.5 : t.l.length > 2 ? 4 : 6.4;
+  const points = t.m === 'H' ? '<circle cx="-2.4" cy="-5.6" r=".75"/><circle cy="-5.6" r=".75"/><circle cx="2.4" cy="-5.6" r=".75"/>' : '';
+  const m = DATA.modeles[t.m];
+  return `<a class="key ${t.m}" data-n="${n}" href="${m.url}" target="_blank" rel="noopener" transform="translate(${t.x} ${t.y})"
+    aria-label="${esc(t.l)}, moitié ${COTE[t.c]} : ${esc(m.nom)}, ${inclinaison(m)}"><g transform="rotate(${angle})">
+    <rect class="cap" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="3"/>${haut}</g>${points}
+    <text y="${t.l.length > 2 ? .9 : 1.8}" font-size="${taille}">${esc(t.l)}</text><text class="code" y="${t.i ? 5.4 : 6.6}" font-size="3">${t.m === 'G' ? '1.5u' : t.m}${m.angle ? ` ${m.angle}°` : ''}</text></a>`;
+}
+
+function dessiner() {
+  $('halves').innerHTML = ['g', 'd'].map(c => `<svg viewBox="0 0 ${DATA.cadre.join(' ')}" role="group" aria-label="Moitié ${COTE[c]}">
+    ${DATA.touches.map((t, n) => t.c === c ? cle(t, n) : '').join('')}</svg>`).join('');
+  $('recap').innerHTML = Object.entries(DATA.modeles).map(([code, m]) => `<tr data-m="${code}">
+    <td><img src="${m.image}" alt="" width="84" height="64"></td>
+    <td><a class="name" href="${m.url}" target="_blank" rel="noopener"><span class="tag ${code}">${code}</span>${esc(m.nom)}</a><small>${esc(m.role)}</small></td>
+    <td class="n ang">${m.angle}°</td>
+    <td class="n">${m.nombre}</td>
+    <td class="keys">${['g', 'd'].map(c => `<div><b>${c === 'g' ? 'Gauche' : 'Droite'}</b> ${DATA.touches.filter(t => t.c === c && t.m === code).map(t => esc(t.l)).join('&ensp;')}</div>`).join('')}</td>
+    <td class="pose">${esc(m.pose)}</td>
+    <td class="dl"><a href="${m.stl}">Télécharger le STL</a></td></tr>`).join('');
+  $('total').textContent = DATA.touches.length;
+}
+
+function montrer(code, touche) {
+  $('halves').classList.toggle('on', Boolean(code));
+  document.querySelectorAll('.key').forEach(a => a.classList.toggle('same', a.classList.contains(code)));
+  const m = DATA.modeles[code || 'G'];
+  $('info').innerHTML = code
+    ? `<img src="${m.image}" alt=""><div><b>${touche ? esc(touche.l) + ' : ' : ''}${esc(m.nom)}</b> <span class="mut">${inclinaison(m)}, ${m.nombre} à imprimer</span>
+       <p>${esc(m.role)}</p><p class="mut">${esc(touche ? pose(touche) : m.pose)}</p></div>`
+    : `<img src="${m.image}" alt=""><div><b>ESPACE et ENTRÉE ont la grande touche</b><p>Survole une touche pour voir son capuchon et où il se répète.</p></div>`;
+}
+
+dessiner();
+montrer();
+for (const [zone, sel] of [['halves', '.key'], ['recap', 'tr']]) {
+  const voir = e => {
+    const el = e.target.closest(sel);
+    if (el) zone === 'halves' ? montrer(DATA.touches[el.dataset.n].m, DATA.touches[el.dataset.n]) : montrer(el.dataset.m);
+  };
+  $(zone).addEventListener('pointerover', voir);
+  $(zone).addEventListener('focusin', voir);
+  $(zone).addEventListener('pointerleave', () => montrer());
+}
+</script>
+</body>
+</html>

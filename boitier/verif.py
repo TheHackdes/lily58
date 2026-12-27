@@ -1,0 +1,41 @@
+"""Contrôles : collisions, vis, clip, stabilité, surplombs, épaisseurs."""
+from case import *
+I = lambda *m: trimesh.boolean.intersection(list(m), engine="manifold").volume
+b = dessous(); print("collision PCB", round(I(b, ext(CONTOUR, Z_PCB, Z_PCB + PCB_EP)), 3)); tot = 0; pl = trimesh.boolean.intersection([cale(5), trimesh.creation.box(bounds=[[80, -100, 0.001], [115, -60, 9]])], engine="manifold"); tp = 0
+for m in mods:
+    if not m["pads"] or "HOLE" in m["nom"]: continue
+    ep = 2.0 if m["ref"][0] in "SD" else 2.4 if m["ref"] in ("U1", "J2", "RSW1", "R1", "R2") else 1.6
+    L = [disque(*q[2], 2.0, Z_PCB-ep, Z_PCB) for q in m["pads"]] if m["ref"] in ("U1", "J2") else [ext(pastilles(m).intersection(CONTOUR), Z_PCB-ep, Z_PCB)]
+    k = sum(I(b, q) for q in L); tot += k; tp += sum(I(pl, q) for q in L)
+    if k > .01: print("  COLLISION", m["ref"], round(k, 2))
+print("collision composants : plaque", round(tot, 2), "| plug", round(tp, 2), "| plug/PCB", round(I(pl, ext(CONTOUR, Z_PCB, Z_PCB + 1)), 3), "| têtes vis OLED", round(sum(I(b, disque(x, y, 4, Z_PCB-1.6, Z_PCB)) for x, y in OLED_VIS), 2))
+for x, y in VIS:
+    an = ext(Point(x, y).buffer(2).difference(Point(x, y).buffer(1.2)), 0, Z_ENTR); print("  vis", (x, y), "matière", round(100*I(b, an)/an.volume), "%", end="")
+print(f"\nvis M2x5 : prise bas {5 - Z_ENTR:.1f}, haut {5 - PLAQUE:.1f}, reste {ENTRETOISE - 10 + Z_ENTR + PLAQUE:.1f} mm")
+t5 = math.tan(math.radians(5)); fd = -(X_PIVOT - CX1)*t5 + 3.6; Lb = Z_LANG - max(fd, -10); k = 3000*(CX1 - CX0)*BRAS**3/(4*Lb**3)
+print(f"bras (cale 5 deg) : longueur {Lb:.1f}, flexion {CROCHET:.2f} mm, déformation {150*CROCHET*BRAS/Lb**2:.2f} %, {k*CROCHET:.0f} N par bras")
+tetes = [disque(x, y, 4.2, -2, 0) for x, y in VIS]; pat = [disque(x, y, 10, -3, 0) for x, y in PATINS]
+for a in ANGLES:
+    c = cale(a); t = math.radians(a); w = np.r_[c.vertices, b.vertices]; h = w[:, 2]*math.cos(t) + (X_PIVOT - w[:, 0])*math.sin(t); r = []
+    for dz in (.1, .2, .3, .6):
+        v = []
+        for dy in np.arange(-.3, .31, .05):
+            q = c.copy(); q.apply_translation([0, dy, -dz]); v.append(I(b, q))
+        r.append(round(float(min(v)), 2))
+    s = c.copy(); s.vertices[:, 1] = 2*YC - s.vertices[:, 1]; s.invert()     # la même pièce vue dans l'autre moitié
+    print(f"{a:2} deg : collision {I(b, c):.3f} | têtes de vis {sum(I(c, q) for q in tetes):.2f} patins {sum(I(c, q) for q in pat):.2f} | sol min {h.min():.3f} | contact si tirée de 0,1/0,2/0,3/0,6 mm {r} | symétrie, écart {abs(c.volume - I(c, s)):.3f} mm3 | relevé {(X_PIVOT-83)*math.sin(t):.0f} mm")
+print("impression (STL exportés) :")
+for f_ in sorted((ICI / "stl").glob("*.stl")):
+    m = trimesh.load(f_); n, s, z = m.face_normals, m.area_faces, m.triangles_center[:, 2]
+    print(f"  {f_.stem:15} plateau {s[(n[:, 2] < -.99) & (z < .02)].sum():.0f} mm2 | plafonds (> 50 deg) au-dessus de 0,5 mm : {s[(n[:, 2] < -.77) & (z > .5)].sum():.1f} mm2 | hauteur {m.extents[2]:.1f}")
+print("matière mini de la cale (érosion du profil, hors bras) :")
+for a in ANGLES:
+    p = cale(a).section(plane_origin=[(CX0 + CX1)/2, 0, 0], plane_normal=[1, 0, 0]); g = Polygon()
+    for q in sorted((Polygon(q[:, [1, 2]]).buffer(0) for q in p.discrete), key=lambda q: -q.area): g = g.symmetric_difference(q)
+    for nom, z in (("bout gauche", box(-125, -60, YC - 6.5, 1)), ("bout droit", box(YC + 6.5, -60, 0, 1))):
+        k = g.intersection(z); n0 = len(getattr(k, "geoms", [k])); t0 = len(k.interiors) if k.geom_type == "Polygon" else 0; e = 0
+        while e < 6:
+            w = k.buffer(-(e + .1)/2)
+            if w.geom_type != "Polygon" or len(w.interiors) != t0: break
+            e += .1
+        print(f"  {a:2} deg {nom} : {e:.1f} mm, {t0} fenêtres, {n0} morceau")

@@ -1,0 +1,12 @@
+# Une macro par ligne : touche = "texte"   (touche et texte tels que tu les tapes en Optimot)
+# Declenchement : Alt gauche (tape avant ou maintenu) + la touche. \n = Entree, \t = Tab
+# Apres modification : ~/.config/keyd-optimot/appliquer.sh
+# Pas de mot de passe ici : fichier en clair.
+l = "ls -lah "
+g = "git status"
+d = "docker ps"
+k = "kubectl get pods -A"
+s = "sudo "
+c = "cd ~/Projects/"
+p = "topcpu\n"
+m = "topram\n"

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lily58 Pro : liste d'achats</title>
+<style>
+/* Tokens repris de Fluid Functionalism (github.com/mickadesign/fluid-functionalism) */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FAFAFA,#171717);--card:light-dark(#FFF,#252525);--muted:light-dark(#F4F4F5,#1E1E1E);
+  --fg:light-dark(#171717,#F5F5F5);--mut:light-dark(#686868,#A3A3A3);
+  --border:color-mix(in oklab,var(--fg) 12%,transparent);--hover:light-dark(rgb(0 0 0/.04),rgb(255 255 255/.06));
+  --accent:#6B97FF;--ok:light-dark(#15803D,#86EFAC);--warn:light-dark(#B45309,#FCD34D);
+  --sh:rgb(0 0 0/.06);--shadow:0 0 0 1px var(--sh),0 1px 1px -.5px var(--sh),0 3px 3px -1.5px var(--sh)}
+@media (prefers-color-scheme:dark){:root{--shadow:inset 0 0 0 1px rgb(255 255 255/.07),0 2px 4px rgb(0 0 0/.2)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,"Inter Variable",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 72px}
+h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.02em}
+h2{margin:44px 0 12px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+h3{margin:0;font-size:14px;font-weight:600}
+p{margin:0}a{color:inherit;text-decoration-color:var(--border);text-underline-offset:3px}a:hover{text-decoration-color:currentColor}
+small,.mut{color:var(--mut)}small{font-size:12.5px}
+.card{background:var(--card);border-radius:12px;box-shadow:var(--shadow)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 24px;margin:24px 0 16px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0 0 4px;color:var(--mut);font-size:12.5px}
+.seg{display:inline-flex;background:var(--muted);border-radius:10px;padding:3px;box-shadow:inset 0 0 0 1px var(--border)}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:block;padding:7px 13px;border-radius:7px;color:var(--mut);transition:background .12s,color .12s}
+.seg label:hover span{color:var(--fg)}
+.seg input:checked+span{background:var(--card);color:var(--fg);font-weight:550;box-shadow:var(--shadow)}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--mut);font-size:12.5px}
+th,td{padding:9px 16px;text-align:right;vertical-align:top;border-top:1px solid var(--border)}
+thead th,table tr:first-child>*{border-top:0}
+th:first-child,td:first-child{text-align:left}
+td .n{font-weight:500}td:first-child{overflow-wrap:anywhere}td:not(:first-child){white-space:nowrap}
+.cmp td,.cmp th{width:32%}.cmp thead th{padding:14px 16px;color:var(--fg);font-size:14px;font-weight:600}
+.cmp th:first-child,.cmp td:first-child{width:36%}
+.cmp .tot td{font-size:22px;font-weight:600;letter-spacing:-.02em;padding:14px 16px}
+.cmp .tot td:first-child{font-size:14px;letter-spacing:0;vertical-align:middle}
+.cmp .best{color:var(--ok)}.cmp .sub{display:block;font-size:12.5px;font-weight:400;color:var(--mut);letter-spacing:0}
+.bar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:44px 0 12px}.bar h2{margin:0}
+.order{margin-bottom:16px;overflow:hidden}
+.order header{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.order footer{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:flex-end;padding:10px 16px;background:var(--muted);border-top:1px solid var(--border);font-variant-numeric:tabular-nums}
+input[type=number]{font:inherit;width:84px;padding:5px 8px;border:1px solid var(--border);border-radius:7px;background:var(--card);color:var(--fg)}
+.warn{color:var(--warn);font-size:12.5px;white-space:nowrap}
+.mob{display:none}
+.boards tr:first-child .n::after{content:"Recommandé";margin-left:8px;font-size:12px;font-weight:500;color:var(--ok)}
+ul{margin:0;padding:14px 16px 14px 32px}li+li{margin-top:7px}
+.off .body,.off td:not(:first-child){opacity:.5}
+.pick{display:flex;align-items:flex-start;gap:4px}.pick .body{min-width:0}
+.tick{flex:none;display:grid;place-items:center;width:36px;height:36px;margin:-8px 0 -8px -9px;cursor:pointer}
+.tick input{width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:pointer}
+.order header{align-items:center}.order header .pick{align-items:center}
+.note{padding:10px 16px;border-top:1px solid var(--border);color:var(--mut);font-size:12.5px}
+button{font:inherit;color:var(--fg);background:var(--card);border:0;border-radius:8px;padding:7px 13px;box-shadow:var(--shadow);cursor:pointer}button:hover{background:var(--hover)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (max-width:640px){main{padding:24px 14px 56px}th,td{padding:9px 10px}.opt{display:none}.mob{display:block}.seg span{padding:11px 11px}
+  .cmp .tot td{font-size:18px;padding:12px 10px}.order footer{justify-content:flex-start;padding:10px}.order header{padding:12px 10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.controls,.bar .tools,.tick,.off,.empty{display:none}.card{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Lily58 Pro, liste d'achats</h1>
+  <p class="mut" id="date"></p>
+  <div class="controls" id="controls"></div>
+  <div class="card" id="compare"></div>
+  <div class="bar"><div><h2>Commandes à passer</h2><small>Décoche ce dont tu n'as pas besoin, le total se recalcule.</small></div>
+    <div class="tools"><button type="button" id="reset" hidden>Tout cocher</button><div class="seg" id="tabs" role="group" aria-label="Scénario détaillé"></div></div></div>
+  <div id="orders"></div>
+  <h2>À imprimer en PETG</h2>
+  <div class="card" id="print"></div>
+  <h2>Quelle carte choisir</h2>
+  <div class="card"><table class="boards" id="boards"></table></div>
+  <h2>Avant de commander</h2>
+  <div class="card"><ul>
+    <li>Colis hors UE : 3 € de douane et 2 € de traitement par catégorie d'article, plus 20 % de TVA (<a href="https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne">douane.gouv.fr</a>, <a href="https://www.lcsc.com/help-center/notice/eu-union-handling-fee">LCSC</a>). Le nombre de catégories est estimé d'après les produits.</li>
+    <li>Le port LCSC (10 €) est une hypothèse : remplace-le par celui de ton panier, le total se recalcule.</li>
+    <li>Jack TRRS LCSC : cotes à 0,2–0,6 mm de l'empreinte. Le présenter à blanc avant de souder.</li>
+    <li>Boîtier incliné : prévu pour le Lily58L. Imprimer d'abord une plaque (environ 19 g) et la présenter sur le PCB. Repose-poignets : liège ou néoprène de 4 mm, non compté.</li>
+    <li>Touches : imprimer 2 essais avant la série pour régler le serrage sur la tige. L'auteur recommande la résine pour un meilleur toucher.</li>
+    <li>Sens de la carte : composants vers le PCB, dans les trous encadrés. Le cadre n'est pas du même côté à gauche et à droite (<a href="https://github.com/kata0510/Lily58/blob/master/Pro/Doc/buildguide_en.md#install-pro-micro">guide de montage</a>).</li>
+    <li>Carte démontable sans écran, scénario LCSC : casser les barrettes en morceaux de 12, souder les femelles sur le PCB, y emboîter les mâles, poser la carte, puis la souder et couper ce qui dépasse. Essayer un morceau mâle dans une femelle avant de souder.</li>
+    <li>Carte démontable avec écran, et kit UE : souder les supports bas sur le PCB, y enfoncer les broches Mill-Max, poser la carte, puis souder les broches et couper ce qui dépasse. Les barrettes carrées fournies avec les cartes n'entrent pas dans ces supports.</li>
+    <li>Carte soudée : la barrette ne laisse que 2,5 mm sous la carte. Vérifier à blanc que la prise USB-C ne touche pas le PCB.</li>
+    <li>Carte Keycapsss RP2040 : elle a 13 trous par côté, le PCB en a 12. Laisser vide la rangée côté USB, marquée 10 et 11.</li>
+    <li>PCB du scénario LCSC : les fichiers du dossier gerbers ont des trous agrandis à 1,0 mm, pour les supports comme pour les barrettes. Ils ne conviennent plus aux broches à ressort (con-through).</li>
+    <li>Ne jamais brancher ou débrancher le câble TRRS quand le clavier est alimenté.</li>
+    <li>Matériel supposé disponible : fer à souder, étain, imprimante 3D et filament.</li>
+  </ul></div>
+</main>
+<script>
+/*__CALC__*/
+</script>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur = n => n.toLocaleString('fr-FR', {style: 'currency', currency: 'EUR'});
+const link = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+const SCENARIOS = {lcsc: 'LCSC + JLCPCB', ue: 'Kit UE'};
+const CONTROLS = {
+  switches: ['Switches', {tactile: 'Tactiles (dev)', lineaire: 'Linéaires'}],
+  mount: ['Carte', {demontable: 'Démontable', soudee: 'Soudée'}],
+  case: ['Boîtier', {sine: 'Incliné', ergo: 'Plat'}],
+  printMode: ['Impression', {filament: 'Mon imprimante', service: 'Prestataire'}],
+  oled: ['Écrans OLED', {non: 'Sans', oui: 'Avec'}],
+};
+const state = {scenario: 'lcsc', switches: 'tactile', mount: 'demontable', case: 'sine', printMode: 'filament', oled: 'non', shipping: {}, excluded: []};
+const STORE = 'lily58-achat';
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE)) || {};
+  const choices = {scenario: SCENARIOS, ...Object.fromEntries(Object.entries(CONTROLS).map(([k, [, c]]) => [k, c]))};
+  for (const [k, c] of Object.entries(choices)) if (Object.hasOwn(c, saved[k])) state[k] = saved[k];
+  if (Array.isArray(saved.excluded)) state.excluded = saved.excluded;
+  if (saved.shipping) state.shipping = saved.shipping;
+} catch { /* stockage indisponible : réglages par défaut */ }
+const wanted = entry => isWanted(entry, state);
+const tick = (id, keys, label, on) => `<label class="tick"><input type="checkbox" id="${esc(id)}" data-keys="${esc(keys.join(' '))}" aria-label="${esc(label)}"${on ? ' checked' : ''}></label>`;
+const result = scenario => compute(DATA, {...state, scenario, oled: state.oled === 'oui'});
+const total = (r, key) => r.vendors.reduce((a, v) => a + v[key], 0);
+
+function segments(name, choices) {
+  return Object.entries(choices).map(([value, label]) =>
+    `<label><input type="radio" name="${name}" value="${value}"${state[name] === value ? ' checked' : ''}><span>${esc(label)}</span></label>`).join('');
+}
+
+function renderCompare() {
+  const ids = Object.keys(SCENARIOS);
+  const rs = ids.map(result);
+  const best = Math.min(...rs.map(r => r.total));
+  // le kit est indivisible : la comparaison n'a de sens que si ses pièces sont toutes voulues, ou aucune
+  const kitParts = rs.flatMap(r => r.vendors.flatMap(v => v.items)).filter(i => i.in_kit || i.id === 'kit');
+  const comparable = new Set(kitParts.map(wanted)).size === 1;
+  const row = (label, fn) => `<tr><td>${label}</td>${rs.map(r => `<td>${fn(r)}</td>`).join('')}</tr>`;
+  $('compare').innerHTML = `<table class="cmp"><thead><tr><th><span class="mut">Tout compris, livré en France</span></th>${ids.map(i => `<th>${SCENARIOS[i]}</th>`).join('')}</tr></thead><tbody>
+    ${row('Composants HT', r => eur(total(r, 'goodsHT')))}
+    ${row('TVA', r => eur(total(r, 'vat')))}
+    ${row('Douane et traitement', r => eur(total(r, 'fees')))}
+    ${row('Port', r => `${eur(total(r, 'shipping'))}<small class="sub">${r.vendors.filter(v => v.bought.length).length} colis</small>`)}
+    ${row('Impression 3D', r => eur(r.print.cost))}
+    <tr class="tot"><td>Total TTC</td>${rs.map(r => {
+      const gap = r.total - best;
+      if (!comparable) return `<td>${eur(r.total)}</td>`;
+      return `<td class="${gap < .005 ? 'best' : ''}">${eur(r.total)}<span class="sub">${gap < .005 ? 'le moins cher' : '+ ' + eur(gap)}</span></td>`;
+    }).join('')}</tr></tbody></table>${comparable ? '' : '<p class="note">Les deux listes ne couvrent plus les mêmes pièces : le kit UE regroupe PCB, plaques, diodes, supports, jacks et boutons reset.</p>'}`;
+}
+
+function itemRow(item, vendor) {
+  const ht = lineHT(item, DATA.meta, vendor);
+  const ttc = lineTTC(item, DATA.meta, vendor);
+  const unit = item.price.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 4}) + (item.currency === 'USD' ? ' $' : ' €');
+  const on = wanted(item);
+  return `<tr class="${on ? '' : 'off'}"><td><div class="pick">${tick('t-' + item.id, [keyOf(item)], item.name, on)}<div class="body"><span class="n">${link(item.url, item.name)}</span>${item.verified ? '' : ' <span class="warn">estimé</span>'}<br>
+    <small>${esc(item.ref)}${item.note ? ' · ' + esc(item.note) : ''}</small><small class="mob">HT ${eur(ht)} + TVA ${eur(ttc - ht)}</small></div></div></td>
+    <td>${item.qty}</td><td class="opt">${unit}</td><td class="opt">${eur(ht)}</td><td class="opt">${eur(ttc - ht)}</td><td>${eur(ttc)}</td></tr>`;
+}
+
+function orderBlock(v) {
+  const info = DATA.vendors[v.id];
+  const empty = v.bought.length === 0;
+  const footer = empty ? '<span class="mut">Rien à commander ici, port non compté</span>' : `<label>Port <input type="number" min="0" step="0.01" id="p-${v.id}" data-vendor="${v.id}" value="${v.shipping.toFixed(2)}" aria-label="Port ${esc(info.name)}"> €</label>
+    ${info.shipping_verified ? '' : '<span class="warn">port à vérifier</span>'}
+    ${info.outside_eu ? `<span>TVA sur le port ${eur(v.shipping * DATA.meta.vat)}</span><span>Douane et traitement ${eur(v.fees)}</span>` : ''}`;
+  return `<section class="card order${empty ? ' empty' : ''}"><header><div class="pick">${tick('v-' + v.id, v.items.map(keyOf), 'Tout ' + info.name, !empty)}<h3>${esc(info.name)} <small>${esc(info.place)}</small></h3></div><b>${eur(v.total)}</b></header>
+    <table><tr><th>Composant</th><th>Qté</th><th class="opt">Prix unitaire</th><th class="opt">HT</th><th class="opt">TVA</th><th>TTC</th></tr>
+    ${v.items.map(i => itemRow(i, info)).join('')}</table>
+    <footer>${footer}</footer></section>`;
+}
+
+function renderPrint(r) {
+  const modes = DATA.print.modes;
+  const price = (j, m) => eur(j.grams * m.petg_per_g + j.tpu_grams * m.tpu_per_g);
+  $('print').innerHTML = `<table><tr><th>Modèle</th><th>PETG</th><th>Mon imprimante</th><th>Prestataire</th></tr>${DATA.print.jobs.map(j => {
+    const used = r.print.jobs.some(x => x.id === j.id);
+    const on = used && wanted(j);
+    return `<tr class="${on ? '' : 'off'}"><td><div class="pick">${used ? tick('j-' + j.id, [keyOf(j)], j.name, on) : '<span class="tick"></span>'}<div class="body"><span class="n">${link(j.url, j.name)}</span>${used ? '' : ' <small>non retenu</small>'}<br><small>${esc(j.license)} · ${esc(j.files)}</small></div></div></td>
+      <td>${j.grams} g</td><td>${price(j, modes.filament)}</td><td>${price(j, modes.service)}</td></tr>`;
+  }).join('')}</table>
+  <p style="padding:10px 16px;border-top:1px solid var(--border)"><small>Masses calculées sur le volume des STL (20 % de remplissage), à ± 30 %. Filament : 9,96 €/kg TTC (Polyfab3D), une bobine de 1 kg suffit. Prestataire : 0,10 €/g, minimum 10 € (Concept 3D).</small></p>`;
+}
+
+function render() {
+  const focused = document.activeElement.id;
+  renderCompare();
+  const r = result(state.scenario);
+  $('orders').innerHTML = r.vendors.map(orderBlock).join('');
+  renderPrint(r);
+  for (const v of r.vendors) $('v-' + v.id).indeterminate = v.bought.length > 0 && v.bought.length < v.items.length;
+  $('reset').hidden = state.excluded.length === 0;
+  if (focused && $(focused)) $(focused).focus({preventScroll: true});
+  try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* sans mémorisation */ }
+}
+
+const [year, month, day] = DATA.meta.date.split('-');
+$('date').textContent = `Prix relevés le ${day}/${month}/${year}, 1 $ = ${DATA.meta.usd_eur.toLocaleString('fr-FR', {maximumFractionDigits: 3})} €. Fabrication complète en partant de zéro.`;
+$('controls').innerHTML = Object.entries(CONTROLS).map(([name, [label, choices]]) =>
+  `<fieldset><legend>${esc(label)}</legend><div class="seg">${segments(name, choices)}</div></fieldset>`).join('');
+$('tabs').innerHTML = segments('scenario', SCENARIOS);
+$('boards').innerHTML = DATA.boards.map(b => `<tr><td><span class="n">${link(b.url, b.name)}</span><br><small>${esc(b.why)}</small></td><td>${esc(b.price)}</td></tr>`).join('');
+document.addEventListener('change', e => {
+  const {name, value, dataset, checked} = e.target;
+  if (dataset.keys) {
+    const keys = dataset.keys.split(' ');
+    state.excluded = state.excluded.filter(k => !keys.includes(k));
+    if (!checked) state.excluded.push(...new Set(keys));
+  } else if (dataset.vendor) state.shipping[dataset.vendor] = value === '' ? null : Number(value);
+  else state[name] = value;
+  render();
+});
+$('reset').addEventListener('click', () => { state.excluded = []; render(); });
+render();
+</script>
+</body>
+</html>
