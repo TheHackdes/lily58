@@ -22,14 +22,14 @@
 
 ## La case
 
-- **Simple** : deux plaques et une cale par moitié, sans murs ni support d'impression.
-- **Fine** : 10,9 mm d'épaisseur sans switchs ni patins, avec le PCB visible sur la tranche.
+- **Simple** : deux plaques et une cale par moitié, sans murs ni support d'impression. Les vis sont noyées sous la plaque.
+- **Fine** : 12,5 mm d'épaisseur sans switchs ni patins, avec le PCB visible sur la tranche.
 - **Inclinée** : 5, 10 ou 15°, côté intérieur relevé.
 - **Modulaire** : la cale se clipse et se retire sans outil. On change d'angle en changeant de cale, et la même va à gauche et à droite.
 
 | | |
 |---|---|
-| **Impression** | 3 pièces par moitié, environ 2 h 10 et 62 g de PLA avec la cale de 5° |
+| **Impression** | 3 pièces par moitié, environ 2 h 20 et 75 g de PLA avec la cale de 5° |
 | **Firmware** | Vial, 6 couches, touches modifiables dans le navigateur sans reflasher |
 | **Capuchons** | CLP, inclinés à 7° et 14° selon la rangée |
 
@@ -40,7 +40,7 @@ Les fichiers sont pour la moitié **gauche**. Pour la droite, les mêmes en miro
 | Pièce | Couche | Parois | Remplissage | Durée | Poids |
 |---|---|---|---|---|---|
 | [`dessus.stl`](boitier/stl/dessus.stl) | 0,15 mm | 3 | 100 % | 1 h 00 | 18 g |
-| [`dessous.stl`](boitier/stl/dessous.stl) | 0,20 mm | 3 | 100 % | 45 min | 36 g |
+| [`dessous.stl`](boitier/stl/dessous.stl) | 0,20 mm | 3 | 100 % | 59 min | 49 g |
 | [`cale_05deg.stl`](boitier/stl/cale_05deg.stl) | 0,20 mm | 3 | 15 % | 21 min | 7 g |
 | [`cale_10deg.stl`](boitier/stl/cale_10deg.stl) | 0,20 mm | 3 | 15 % | 29 min | 12 g |
 | [`cale_15deg.stl`](boitier/stl/cale_15deg.stl) | 0,20 mm | 3 | 15 % | 38 min | 16 g |

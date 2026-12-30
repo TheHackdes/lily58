@@ -37,7 +37,7 @@ zc = Z_PCB + PCB_EP + 2.6
 P = {
     "dessus": (dessus(), Z_HAUT), "dessous": (dessous(), 0), "cale": (cale(5), 0), "pcb": (pcb, 0), "or": (colle(*or_), 0),
     "entretoises": (colle(*[moins(hexa(x, y, 3.9, Z_ENTR, Z_HAUT), disque(x, y, 1.7, 0, 20)) for x, y in VIS]), 0),
-    "vis_haut": (colle(*[vis(x, y, Z_HAUT + PLAQUE, 1) for x, y in VIS]), 0), "vis_bas": (colle(*[vis(x, y, 0, -1) for x, y in VIS]), 0),
+    "vis_haut": (colle(*[vis(x, y, Z_HAUT + PLAQUE, 1) for x, y in VIS]), 0), "vis_bas": (colle(*[vis(x, y, TETE, -1) for x, y in VIS]), 0),
     "patins": (colle(*[disque(x, y, 10, -3, 0) for x, y in PATINS]), 0), "patins_cale": (patins_cale(), 0),
     "supports": (colle(*[boite(-7.5, 6.5, 1, 7, 0, 1.85).apply_transform(trimesh.transformations.rotation_matrix(math.radians(m["rot"]), [0, 0, 1])).apply_translation([*m["pos"], Z_PCB - 1.85]) for m in SW]), 0),
     "carte": (colle(boite(92, 110, -72.5, -39.5, zc, zc + 1)), 0),

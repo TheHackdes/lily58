@@ -7,8 +7,8 @@ Elegoo Centauri Carbon 2, buse 0,4, PLA (210 °C / 55 °C), profil `0.20mm Stand
 | Pièce | Quantité | Couche | Wall loops | Top / bottom | Infill | Durée | Poids |
 |---|---|---|---|---|---|---|---|
 | `0_essai_switch` | 1 | **0,15** | 3 | 6 / 6 | 100 % Rectilinear | 3 min | 1 g |
-| `0_essai_clip` | 1 | 0,20 | 3 | 4 / 4 | 100 % Rectilinear | 16 min | 4 g |
-| `dessous` | 1 + 1 en miroir | 0,20 | 3 | 4 / 4 | 100 % Rectilinear | 45 min | 36 g |
+| `0_essai_clip` | 1 | 0,20 | 3 | 4 / 4 | 100 % Rectilinear | 16 min | 5 g |
+| `dessous` | 1 + 1 en miroir | 0,20 | 3 | 4 / 4 | 100 % Rectilinear | 59 min | 49 g |
 | `dessus` | 1 + 1 en miroir | **0,15** | 3 | 6 / 6 | 100 % Rectilinear | 1 h 00 | 18 g |
 | `cale_05deg` | 2 identiques | 0,20 | 3 | 4 / 4 | 15 % Gyroid | 21 min | 7 g |
 | `cale_10deg` | 2 identiques | 0,20 | 3 | 4 / 4 | 15 % Gyroid | 29 min | 12 g |
@@ -20,7 +20,7 @@ Elegoo Centauri Carbon 2, buse 0,4, PLA (210 °C / 55 °C), profil `0.20mm Stand
 ## Matériel, par moitié
 
 5 entretoises M2 F-F de 6 mm, 10 vis M2 x 5 mm, 6 patins de 10 mm (3 mm d'épaisseur) : 4 sous la plaque, 2 sous la cale.
-Les têtes de vis dépassent sous la plaque : les patins sont obligatoires.
+Les têtes de vis se logent dans la plaque (2 mm de profondeur, 4,6 mm de diamètre).
 
 ## Régler le clip (`case.py`)
 

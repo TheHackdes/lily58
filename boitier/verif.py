@@ -10,11 +10,14 @@ for m in mods:
     if k > .01: print("  COLLISION", m["ref"], round(k, 2))
 print("collision composants : plaque", round(tot, 2), "| plug", round(tp, 2), "| plug/PCB", round(I(pl, ext(CONTOUR, Z_PCB, Z_PCB + 1)), 3), "| têtes vis OLED", round(sum(I(b, disque(x, y, 4, Z_PCB-1.6, Z_PCB)) for x, y in OLED_VIS), 2))
 for x, y in VIS:
-    an = ext(Point(x, y).buffer(2).difference(Point(x, y).buffer(1.2)), 0, Z_ENTR); print("  vis", (x, y), "matière", round(100*I(b, an)/an.volume), "%", end="")
-print(f"\nvis M2x5 : prise bas {5 - Z_ENTR:.1f}, haut {5 - PLAQUE:.1f}, reste {ENTRETOISE - 10 + Z_ENTR + PLAQUE:.1f} mm")
+    an = ext(Point(x, y).buffer(2).difference(Point(x, y).buffer(1.75)), TETE + .4, Z_ENTR); print("  vis", (x, y), "matière", round(100*I(b, an)/an.volume), "%", end="")
+web = Z_ENTR - TETE; print(f"\nvis M2x5 : prise bas {5 - web:.1f}, haut {5 - PLAQUE:.1f}, reste {ENTRETOISE - 10 + web + PLAQUE:.1f} mm entre les bouts")
+for nom, dia, ht in (("bombée", 4.0, 1.6), ("cylindrique", 3.8, 2.0)):
+    print(f"tête {nom} {dia} x {ht} : dépasse de {max(0, ht - TETE):.1f} mm, contact {sum(I(b, disque(x, y, dia, TETE - ht, TETE)) for x, y in VIS):.2f} mm3")
+an = min(I(b, ext(Point(q).buffer(2.45).difference(Point(q).buffer(2.3)), 0, FOND))/ext(Point(q).buffer(2.45).difference(Point(q).buffer(2.3)), 0, 1).volume for q in VIS); print(f"matière au-dessus du bord des logements : {an - TETE:.1f} mm au moins")
 t5 = math.tan(math.radians(5)); fd = -(X_PIVOT - CX1)*t5 + 3.6; Lb = Z_LANG - max(fd, -10); k = 3000*(CX1 - CX0)*BRAS**3/(4*Lb**3)
 print(f"bras (cale 5 deg) : longueur {Lb:.1f}, flexion {CROCHET:.2f} mm, déformation {150*CROCHET*BRAS/Lb**2:.2f} %, {k*CROCHET:.0f} N par bras")
-tetes = [disque(x, y, 4.2, -2, 0) for x, y in VIS]; pat = [disque(x, y, 10, -3, 0) for x, y in PATINS]
+tetes = [disque(x, y, 4.2, 0, TETE) for x, y in VIS]; pat = [disque(x, y, 10, -3, 0) for x, y in PATINS]
 for a in ANGLES:
     c = cale(a); t = math.radians(a); w = np.r_[c.vertices, b.vertices]; h = w[:, 2]*math.cos(t) + (X_PIVOT - w[:, 0])*math.sin(t); r = []
     for dz in (.1, .2, .3, .6):

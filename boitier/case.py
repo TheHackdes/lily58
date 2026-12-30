@@ -1,6 +1,6 @@
 """Case Lily58 Pro (MX) : dessus, dessous et cales à clip. Unités : mm.
 Repère : celui du PCB officiel (moitié droite vue de dessus), z = 0 sous la plaque du dessous.
-Le dessous est plat côté table, avec un trou simple. La cale est un profil (y, z) extrudé, à deux bras souples :
+Le dessous est plat côté table, têtes de vis noyées, avec un trou simple pour le clip. La cale est un profil (y, z) extrudé, à deux bras souples :
 elle s'imprime couchée, sans support, et la même va à gauche et à droite.
 Lancer : python case.py"""
 import math, pathlib, re, numpy as np, trimesh, shapely, shapely.affinity as A
@@ -10,7 +10,8 @@ from shapely.ops import polygonize, unary_union
 ICI = pathlib.Path(__file__).resolve().parent
 ANGLES = [5, 10, 15]
 # --- empilement
-FOND = 4.0                      # plaque du dessous
+FOND = 5.6                     # plaque du dessous
+TETE, TETE_D = 2.0, 4.6        # logement des têtes de vis : profondeur, diamètre
 ECART = 0.3                     # plaque -> dessous du PCB
 PCB_EP, PLAQUE = 1.6, 1.5        # PCB ; plaque du dessus au bord des trous (clips MX)
 SUR_EP, DEGAGE = 1.5, 1.1        # surépaisseur sous le dessus, marge autour des switchs
@@ -20,7 +21,7 @@ Z_PCB = FOND + ECART
 Z_HAUT = Z_PCB + PCB_EP + 3.5  # dessous de la plaque du dessus (MX : 5 mm entre son dessus et le PCB)
 Z_ENTR = Z_HAUT - ENTRETOISE   # appui des entretoises
 TROU = 14.05                      # trou de switch
-CREUX, CARTE, BORD = 1.8, 2.2, 1.6  # creux sous les supports ; sous la carte ; rebord
+CREUX, CARTE, BORD = 2.6, 3.4, 1.6  # creux sous les supports ; sous la carte ; rebord
 # --- clip
 XC, YC = 97.0, -82.8                # centre du clip (zone sans composant)
 Z_LANG = 2.2                    # épaisseur de la plaque autour du trou
@@ -118,6 +119,12 @@ def dessus():
     p = contour_dessus().difference(unary_union(trous_switch())).difference(unary_union([Point(v).buffer(1.2, 32) for v in VIS]))
     return union(ext(p, 0, PLAQUE), *[ext(g, -SUR_EP, .3) for g in zone_epaisse()])
 
+def logement_vis(x, y):
+    """Trou de vis avec logement de tête. Le plafond se referme en deux ponts droits : aucun support."""
+    c = Point(x, y); tete = c.buffer(TETE_D/2, 32); e = .2
+    pont1 = tete.intersection(box(x - 5, y - 1.2, x + 5, y + 1.2)); pont2 = box(x - 1.2, y - 1.2, x + 1.2, y + 1.2)
+    return [ext(tete.buffer(.2), -1, .2), ext(tete, -1, TETE), ext(pont1, TETE - .1, TETE + e), ext(pont2, TETE, TETE + 2*e), ext(c.buffer(1.2, 32), TETE, FOND + 1)]
+
 def dessous():
     trou = box(CX0 - JX, YC - DEMI, CX1 + JX, YC + DEMI)
     plein = box(80, YC - DEMI - 2.2, 110, YC + DEMI + 2.2); zone = trou.buffer(1.0, join_style=2)
@@ -127,7 +134,7 @@ def dessous():
     def tailler(p, prof): return [ext(g, FOND - prof, FOND + 1) for g in getattr(p, "geoms", [p]) if g.area > .5]
     coupe = tailler(creux, CREUX) + tailler(box(82, -75.5, 110, -38.2), CARTE) + [ext(zone, Z_LANG, FOND + 1), ext(trou, -1, FOND + 1)]
     coupe += [ext(trou.buffer(d, join_style=2), -1, z) for d, z in ((.3, .2), (.15, .4))]
-    for x, y in VIS: coupe += [disque(x, y, 2.4, -1, FOND + 1), disque(x, y, 5.0, Z_ENTR, FOND + 1)]
+    for x, y in VIS: coupe += [*logement_vis(x, y), disque(x, y, 5.0, Z_ENTR, FOND + 1)]
     coupe += [disque(x, y, 5.5, FOND - 1.6, FOND + 1) for x, y in OLED_VIS]
     return moins(ext(CONTOUR, 0, FOND), *coupe)
 
