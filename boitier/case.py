@@ -33,7 +33,7 @@ CROCHET, PRE = 0.42, 0.06          # saillie des crochets ; serrage au repos (pa
 JY = 0.15                        # jeu du cou, par côté
 DEMI_L = 29.5                    # demi-longueur de la cale
 OLED_VIS = [(86, -85), (108, -85)]
-# --- patins antidérapants ronds, 10 x 3 mm
+# --- patins antidérapants plats, 10 x 3 mm
 PATIN_D, PATIN_P = 10.5, 1.0   # logement : diamètre, profondeur
 PATINS = [(219, -52), (219, -110), (117, -44), (113, -129)]  # sous la plaque
 PATIN_Y = 16.5                 # sous la cale : écart au centre

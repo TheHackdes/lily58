@@ -45,11 +45,21 @@ Les fichiers sont pour la moitié **gauche**. Pour la droite, les mêmes en miro
 | [`cale_10deg.stl`](boitier/stl/cale_10deg.stl) | 0,20 mm | 4 | 25 % | 37 min | 14 g |
 | [`cale_15deg.stl`](boitier/stl/cale_15deg.stl) | 0,20 mm | 4 | 25 % | 47 min | 19 g |
 
-Commencer par les deux essais : [`0_essai_switch.stl`](boitier/stl/0_essai_switch.stl) (3 min) pour les trous des switchs, [`0_essai_clip.stl`](boitier/stl/0_essai_clip.stl) (16 min) pour le clip de la cale. Durées pour une Elegoo Centauri Carbon 2, buse 0,4. Tous les réglages : [réglages d'impression](boitier/stl/README.md).
+Commencer par les deux essais : [`0_essai_switch.stl`](boitier/stl/0_essai_switch.stl) (3 min) pour les trous des switchs, [`0_essai_clip.stl`](boitier/stl/0_essai_clip.stl) (14 min) pour le clip de la cale. Durées pour une Elegoo Centauri Carbon 2, buse 0,4. Tous les réglages : [réglages d'impression](boitier/stl/README.md).
 
 ## Monter une moitié
 
-**Matériel** : 5 entretoises M2 femelle-femelle de 6 mm, 10 vis M2 × 5 mm, 29 switchs MX, 6 patins de 10 mm (3 mm d'épaisseur).
+**Matériel** : 5 entretoises M2 femelle-femelle de 6 mm, 10 vis M2 × 5 mm, 29 switchs MX, 6 patins antidérapants.
+
+**Patins à acheter** : disques adhésifs **à dessus plat, pas bombé**, **10 mm de diamètre × 3 mm d'épaisseur**.
+
+| | Par moitié | Clavier complet |
+|---|---|---|
+| Sous la plaque | 4 | 8 |
+| Sous la cale | 2 | 4 |
+| **Total** | **6** | **12** |
+
+Prévoir 2 patins de plus par cale supplémentaire. Exemple : [RS PRO 173-5951](https://fr.rs-online.com/web/p/patins-antiderapants/1735951), plats, 9,5 × 3,2 mm, sachet de 75. Les logements font 10,5 mm de diamètre et 1 mm de profondeur : ne pas prendre plus large que 10 mm.
 
 1. Visser les entretoises sous la plaque du dessus.
 2. Clipser un switch dans chaque coin, puis enfoncer l'ensemble dans le PCB en soutenant les supports.

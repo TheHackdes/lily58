@@ -21,7 +21,7 @@ Réglages choisis pour la solidité. Si les couches se décollent, monter la bus
 
 ## Matériel, par moitié
 
-5 entretoises M2 F-F de 6 mm, 10 vis M2 x 5 mm, 6 patins adhésifs ronds et plats de 10 x 3 mm : 4 sous la plaque, 2 sous la cale.
+5 entretoises M2 F-F de 6 mm, 10 vis M2 x 5 mm, 6 patins adhésifs plats (pas bombés) de **10 mm de diamètre x 3 mm d'épaisseur** : 4 sous la plaque, 2 sous la cale. Soit 12 pour le clavier complet (exemple : RS PRO 173-5951, 9,5 x 3,2 mm, sachet de 75).
 Logements des patins : 10,5 mm de diamètre, 1 mm de profondeur, les patins dépassent donc de 2 mm. Autre taille : `PATIN_D` et `PATIN_P` dans `case.py`.
 La plaque fait 4,2 mm, et 5,4 mm aux plots de vis, cachés sous le PCB.
 Les têtes de vis se logent dans la plaque (2 mm de profondeur, 4,6 mm de diamètre).

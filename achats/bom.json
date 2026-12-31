@@ -49,6 +49,13 @@
       "outside_eu": false,
       "shipping_eur": 6.9,
       "shipping_verified": true
+    },
+    "rs": {
+      "name": "RS",
+      "place": "France",
+      "outside_eu": false,
+      "shipping_eur": null,
+      "shipping_verified": false
     }
   },
   "items": [
@@ -505,20 +512,20 @@
     },
     {
       "id": "feet",
-      "vendor": "kcs",
-      "name": "Patins adhésifs 15 × 2 mm (8)",
-      "ref": "KC10108",
-      "url": "https://keycapsss.com/Rubber-Feet-Bumpons/KC10108-15x2-BK",
+      "vendor": "rs",
+      "name": "Patins antidérapants plats 9,5 × 3,2 mm (75)",
+      "ref": "RS PRO 173-5951",
+      "url": "https://fr.rs-online.com/web/p/patins-antiderapants/1735951",
       "need": 1,
       "qty": 1,
-      "price": 2.0,
+      "price": 9.9,
       "currency": "EUR",
       "scenarios": [
         "lcsc",
         "ue"
       ],
       "verified": true,
-      "note": ""
+      "note": "12 nécessaires (6 par moitié) ; dessus plat, pas bombé"
     },
     {
       "id": "usb",
@@ -661,7 +668,7 @@
       "tag": "Bon marché",
       "price": "9,90 €",
       "url": "https://keycapsss.com/RP2040-Pro-Micro-16MB-USB-C/KC10264",
-      "why": "Plus de 10 en stock, même colis que le câble et les patins"
+      "why": "Plus de 10 en stock, même colis que le câble"
     },
     {
       "name": "Pro Micro RP2040 TheKeebLab",
