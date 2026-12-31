@@ -13,8 +13,8 @@ def ecr(t, n, **k):
     d = res(t, n); d.pop('inherits', None); d.update(k); p = T/f'{t}.json'; p.write_text(json.dumps(d)); return str(p)
 COMMUN = dict(enable_support='0', brim_type='no_brim', wall_generator='arachne', seam_position='aligned')
 FIN = dict(layer_height='0.15', initial_layer_print_height='0.15', wall_loops='3', top_shell_layers='6', bottom_shell_layers='6', sparse_infill_density='100%', sparse_infill_pattern='zig-zag')
-CLIP = dict(layer_height='0.2', initial_layer_print_height='0.2', wall_loops='3', top_shell_layers='4', bottom_shell_layers='4', sparse_infill_pattern='zig-zag', sparse_infill_density='100%')
-CALE = dict(CLIP, sparse_infill_density='15%', sparse_infill_pattern='gyroid')
+CLIP = dict(layer_height='0.2', initial_layer_print_height='0.2', wall_loops='4', top_shell_layers='4', bottom_shell_layers='4', sparse_infill_pattern='zig-zag', sparse_infill_density='100%')
+CALE = dict(CLIP, sparse_infill_density='25%', sparse_infill_pattern='gyroid')
 REGLAGES = {'0_essai_switch': FIN, '0_essai_clip': CLIP, 'dessous': CLIP, 'dessus': FIN, 'cale_05deg': CALE, 'cale_10deg': CALE, 'cale_15deg': CALE}
 VU = ('layer_height', 'initial_layer_print_height', 'wall_loops', 'top_shell_layers', 'bottom_shell_layers', 'sparse_infill_density', 'sparse_infill_pattern', 'enable_support', 'brim_type', 'elefant_foot_compensation', 'nozzle_temperature', 'textured_plate_temp', 'hot_plate_temp', 'outer_wall_speed')
 m, f = ecr('machine', M[0]), ecr('filament', F[0])

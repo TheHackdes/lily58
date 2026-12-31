@@ -29,7 +29,7 @@
 
 | | |
 |---|---|
-| **Impression** | 3 pièces par moitié, environ 2 h 20 et 71 g de PLA avec la cale de 5° |
+| **Impression** | 3 pièces par moitié, environ 2 h 25 et 72 g de PLA avec la cale de 5° |
 | **Firmware** | Vial, 6 couches, touches modifiables dans le navigateur sans reflasher |
 | **Capuchons** | CLP, inclinés à 7° et 14° selon la rangée |
 
@@ -40,10 +40,10 @@ Les fichiers sont pour la moitié **gauche**. Pour la droite, les mêmes en miro
 | Pièce | Couche | Parois | Remplissage | Durée | Poids |
 |---|---|---|---|---|---|
 | [`dessus.stl`](boitier/stl/dessus.stl) | 0,15 mm | 3 | 100 % | 1 h 00 | 18 g |
-| [`dessous.stl`](boitier/stl/dessous.stl) | 0,20 mm | 3 | 100 % | 57 min | 45 g |
-| [`cale_05deg.stl`](boitier/stl/cale_05deg.stl) | 0,20 mm | 3 | 15 % | 22 min | 7 g |
-| [`cale_10deg.stl`](boitier/stl/cale_10deg.stl) | 0,20 mm | 3 | 15 % | 30 min | 12 g |
-| [`cale_15deg.stl`](boitier/stl/cale_15deg.stl) | 0,20 mm | 3 | 15 % | 38 min | 16 g |
+| [`dessous.stl`](boitier/stl/dessous.stl) | 0,20 mm | 4 | 100 % | 58 min | 45 g |
+| [`cale_05deg.stl`](boitier/stl/cale_05deg.stl) | 0,20 mm | 4 | 25 % | 27 min | 9 g |
+| [`cale_10deg.stl`](boitier/stl/cale_10deg.stl) | 0,20 mm | 4 | 25 % | 37 min | 14 g |
+| [`cale_15deg.stl`](boitier/stl/cale_15deg.stl) | 0,20 mm | 4 | 25 % | 47 min | 19 g |
 
 Commencer par les deux essais : [`0_essai_switch.stl`](boitier/stl/0_essai_switch.stl) (3 min) pour les trous des switchs, [`0_essai_clip.stl`](boitier/stl/0_essai_clip.stl) (16 min) pour le clip de la cale. Durées pour une Elegoo Centauri Carbon 2, buse 0,4. Tous les réglages : [réglages d'impression](boitier/stl/README.md).
 

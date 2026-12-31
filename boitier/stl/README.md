@@ -7,12 +7,14 @@ Elegoo Centauri Carbon 2, buse 0,4, PLA (210 °C / 55 °C), profil `0.20mm Stand
 | Pièce | Quantité | Couche | Wall loops | Top / bottom | Infill | Durée | Poids |
 |---|---|---|---|---|---|---|---|
 | `0_essai_switch` | 1 | **0,15** | 3 | 6 / 6 | 100 % Rectilinear | 3 min | 1 g |
-| `0_essai_clip` | 1 | 0,20 | 3 | 4 / 4 | 100 % Rectilinear | 16 min | 5 g |
-| `dessous` | 1 + 1 en miroir | 0,20 | 3 | 4 / 4 | 100 % Rectilinear | 57 min | 45 g |
+| `0_essai_clip` | 1 | 0,20 | 4 | 4 / 4 | 100 % Rectilinear | 14 min | 4 g |
+| `dessous` | 1 + 1 en miroir | 0,20 | 4 | 4 / 4 | 100 % Rectilinear | 58 min | 45 g |
 | `dessus` | 1 + 1 en miroir | **0,15** | 3 | 6 / 6 | 100 % Rectilinear | 1 h 00 | 18 g |
-| `cale_05deg` | 2 identiques | 0,20 | 3 | 4 / 4 | 15 % Gyroid | 22 min | 7 g |
-| `cale_10deg` | 2 identiques | 0,20 | 3 | 4 / 4 | 15 % Gyroid | 30 min | 12 g |
-| `cale_15deg` | 2 identiques | 0,20 | 3 | 4 / 4 | 15 % Gyroid | 38 min | 16 g |
+| `cale_05deg` | 2 identiques | 0,20 | 4 | 4 / 4 | 25 % Gyroid | 27 min | 9 g |
+| `cale_10deg` | 2 identiques | 0,20 | 4 | 4 / 4 | 25 % Gyroid | 37 min | 14 g |
+| `cale_15deg` | 2 identiques | 0,20 | 4 | 4 / 4 | 25 % Gyroid | 47 min | 19 g |
+
+Réglages choisis pour la solidité. Si les couches se décollent, monter la buse à 215-220 °C.
 
 - Fichiers pour la moitié gauche. Miroir sur l'axe X pour la droite, **sauf les cales** : la même pièce va des deux côtés.
 - Mettre : côté le plus haut de la cale vers l'autre moitié, appuyer jusqu'au clic. Retirer : tirer droit.
