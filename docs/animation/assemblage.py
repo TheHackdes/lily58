@@ -17,12 +17,7 @@ def vis(x, y, z, sens):
     a, b = sorted((z, z + sens*1.6)); c, d = sorted((z, z - sens*5))
     tete = moins(disque(x, y, 3.8, a, b), hexa(x, y, 1.5, *sorted((z + sens*.7, z + sens*3)))); return colle(tete, disque(x, y, 2.0, c, d))
 
-def patins_cale():
-    t = math.radians(5); xm = (CX0 + CX1)/2; L = []
-    for y in (YC - 22, YC + 22):
-        c = trimesh.creation.cylinder(5, 3, sections=48); c.apply_translation([0, 0, -1.5]); c.apply_transform(trimesh.transformations.rotation_matrix(-t, [0, 1, 0]))
-        c.apply_translation([xm, y, -(X_PIVOT - xm)*math.tan(t)]); L.append(c)
-    return colle(*L)
+def patins_cale(): return colle(*[sous_semelle(5, y, 10, PATIN_P - 3, PATIN_P) for y in (-PATIN_Y, PATIN_Y)])
 
 SW = [m for m in mods if m["ref"].startswith("SW")]
 perces = [Point(p[2]).buffer(max(p[4])/2, 12) for m in mods for p in m["pads"] if p[4]]
@@ -38,7 +33,7 @@ P = {
     "dessus": (dessus(), Z_HAUT), "dessous": (dessous(), 0), "cale": (cale(5), 0), "pcb": (pcb, 0), "or": (colle(*or_), 0),
     "entretoises": (colle(*[moins(hexa(x, y, 3.9, Z_ENTR, Z_HAUT), disque(x, y, 1.7, 0, 20)) for x, y in VIS]), 0),
     "vis_haut": (colle(*[vis(x, y, Z_HAUT + PLAQUE, 1) for x, y in VIS]), 0), "vis_bas": (colle(*[vis(x, y, TETE, -1) for x, y in VIS]), 0),
-    "patins": (colle(*[disque(x, y, 10, -3, 0) for x, y in PATINS]), 0), "patins_cale": (patins_cale(), 0),
+    "patins": (colle(*[disque(x, y, 10, PATIN_P - 3, PATIN_P) for x, y in PATINS]), 0), "patins_cale": (patins_cale(), 0),
     "supports": (colle(*[boite(-7.5, 6.5, 1, 7, 0, 1.85).apply_transform(trimesh.transformations.rotation_matrix(math.radians(m["rot"]), [0, 0, 1])).apply_translation([*m["pos"], Z_PCB - 1.85]) for m in SW]), 0),
     "carte": (colle(boite(92, 110, -72.5, -39.5, zc, zc + 1)), 0),
     "puces": (colle(boite(97.5, 104.5, -59.5, -52.5, zc + 1, zc + 1.9), boite(98, 102, -66.5, -63, zc + 1, zc + 1.8), boite(92, 94.6, -71, -41, zc - 2.6, zc), boite(107.4, 110, -71, -41, zc - 2.6, zc), boite(85, 91, -51.5, -39, Z_PCB + PCB_EP, Z_PCB + PCB_EP + 5), boite(82.5, 87.5, -70.5, -65, Z_PCB + PCB_EP, Z_PCB + PCB_EP + 3.5)), 0),

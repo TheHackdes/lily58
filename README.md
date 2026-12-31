@@ -23,13 +23,13 @@
 ## La case
 
 - **Simple** : deux plaques et une cale par moitié, sans murs ni support d'impression. Les vis sont noyées sous la plaque.
-- **Fine** : 12,5 mm d'épaisseur sans switchs ni patins, avec le PCB visible sur la tranche.
+- **Fine** : 12,3 mm d'épaisseur sans switchs ni patins, avec le PCB visible sur la tranche.
 - **Inclinée** : 5, 10 ou 15°, côté intérieur relevé.
 - **Modulaire** : la cale se clipse et se retire sans outil. On change d'angle en changeant de cale, et la même va à gauche et à droite.
 
 | | |
 |---|---|
-| **Impression** | 3 pièces par moitié, environ 2 h 20 et 75 g de PLA avec la cale de 5° |
+| **Impression** | 3 pièces par moitié, environ 2 h 20 et 71 g de PLA avec la cale de 5° |
 | **Firmware** | Vial, 6 couches, touches modifiables dans le navigateur sans reflasher |
 | **Capuchons** | CLP, inclinés à 7° et 14° selon la rangée |
 
@@ -40,9 +40,9 @@ Les fichiers sont pour la moitié **gauche**. Pour la droite, les mêmes en miro
 | Pièce | Couche | Parois | Remplissage | Durée | Poids |
 |---|---|---|---|---|---|
 | [`dessus.stl`](boitier/stl/dessus.stl) | 0,15 mm | 3 | 100 % | 1 h 00 | 18 g |
-| [`dessous.stl`](boitier/stl/dessous.stl) | 0,20 mm | 3 | 100 % | 59 min | 49 g |
-| [`cale_05deg.stl`](boitier/stl/cale_05deg.stl) | 0,20 mm | 3 | 15 % | 21 min | 7 g |
-| [`cale_10deg.stl`](boitier/stl/cale_10deg.stl) | 0,20 mm | 3 | 15 % | 29 min | 12 g |
+| [`dessous.stl`](boitier/stl/dessous.stl) | 0,20 mm | 3 | 100 % | 57 min | 45 g |
+| [`cale_05deg.stl`](boitier/stl/cale_05deg.stl) | 0,20 mm | 3 | 15 % | 22 min | 7 g |
+| [`cale_10deg.stl`](boitier/stl/cale_10deg.stl) | 0,20 mm | 3 | 15 % | 30 min | 12 g |
 | [`cale_15deg.stl`](boitier/stl/cale_15deg.stl) | 0,20 mm | 3 | 15 % | 38 min | 16 g |
 
 Commencer par les deux essais : [`0_essai_switch.stl`](boitier/stl/0_essai_switch.stl) (3 min) pour les trous des switchs, [`0_essai_clip.stl`](boitier/stl/0_essai_clip.stl) (16 min) pour le clip de la cale. Durées pour une Elegoo Centauri Carbon 2, buse 0,4. Tous les réglages : [réglages d'impression](boitier/stl/README.md).
@@ -55,7 +55,7 @@ Commencer par les deux essais : [`0_essai_switch.stl`](boitier/stl/0_essai_switc
 2. Clipser un switch dans chaque coin, puis enfoncer l'ensemble dans le PCB en soutenant les supports.
 3. Visser la plaque du dessous, creux vers le PCB.
 4. Poser le clavier à plat et enfoncer les autres switchs. Tester toutes les touches.
-5. Coller les patins : 4 sous la plaque, 2 sous la cale.
+5. Coller les patins dans leurs logements : 4 sous la plaque, 2 sous la cale.
 6. Clipser la cale, côté le plus haut vers l'autre moitié. Pour la retirer, tirer droit.
 
 <div align="center">

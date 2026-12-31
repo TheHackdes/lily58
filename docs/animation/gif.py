@@ -7,7 +7,7 @@ gras = lambda t: ImageFont.truetype("/usr/share/fonts/noto/NotoSans-Bold.ttf", t
 doux = lambda u: (lambda v: v*v*(3 - 2*v))(min(1, max(0, u))); fen = lambda t, a, b, c, d: doux((t - a)/(b - a))*(1 - doux((t - c)/(d - c)))
 images = sorted(src.glob("0*.png")); pts = json.load(open(src / "ancres_0.json")); tmp = src / "final"; tmp.mkdir(exist_ok=True)
 CADRE = {"eclate": "crop=960:468:0:8", "cale": "crop=960:440:0:20"}
-COUCHES = [("cap", "Capuchons", "CLP"), ("sw", "Switchs", "MX"), ("dessus", "Dessus", "3 mm"), ("pcb", "PCB", "Lily58 Pro"), ("dessous", "Dessous", "5,6 mm"), ("cale", "Cale", "5°")]
+COUCHES = [("cap", "Capuchons", "CLP"), ("sw", "Switchs", "MX"), ("dessus", "Dessus", "3 mm"), ("pcb", "PCB", "Lily58 Pro"), ("dessous", "Dessous", "4,2 mm"), ("cale", "Cale", "5°")]
 ETAPES = [("Clavier à plat", "sans cale", 0, .01, .07, .11), ("Clipser la cale", "sans outil", .20, .24, .46, .50), ("Incliné de 5°", "cales de 10° et 15° aussi", .55, .59, .68, .72), ("Changer d'angle", "tirer droit, clipser une autre cale", .76, .79, .92, .96)]
 for n, f in enumerate(images):
     t = n/len(images); im = Image.new("RGBA", Image.open(f).size, FOND + (255,)); im.alpha_composite(Image.open(f).convert("RGBA")); c = Image.new("RGBA", im.size); d = ImageDraw.Draw(c); W, H = im.size

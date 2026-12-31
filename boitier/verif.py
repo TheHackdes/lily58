@@ -17,7 +17,7 @@ for nom, dia, ht in (("bombée", 4.0, 1.6), ("cylindrique", 3.8, 2.0)):
 an = min(I(b, ext(Point(q).buffer(2.45).difference(Point(q).buffer(2.3)), 0, FOND))/ext(Point(q).buffer(2.45).difference(Point(q).buffer(2.3)), 0, 1).volume for q in VIS); print(f"matière au-dessus du bord des logements : {an - TETE:.1f} mm au moins")
 t5 = math.tan(math.radians(5)); fd = -(X_PIVOT - CX1)*t5 + 3.6; Lb = Z_LANG - max(fd, -10); k = 3000*(CX1 - CX0)*BRAS**3/(4*Lb**3)
 print(f"bras (cale 5 deg) : longueur {Lb:.1f}, flexion {CROCHET:.2f} mm, déformation {150*CROCHET*BRAS/Lb**2:.2f} %, {k*CROCHET:.0f} N par bras")
-tetes = [disque(x, y, 4.2, 0, TETE) for x, y in VIS]; pat = [disque(x, y, 10, -3, 0) for x, y in PATINS]
+tetes = [disque(x, y, 4.2, 0, TETE) for x, y in VIS]; pat = [disque(x, y, 10, PATIN_P - 3, PATIN_P) for x, y in PATINS]
 for a in ANGLES:
     c = cale(a); t = math.radians(a); w = np.r_[c.vertices, b.vertices]; h = w[:, 2]*math.cos(t) + (X_PIVOT - w[:, 0])*math.sin(t); r = []
     for dz in (.1, .2, .3, .6):
@@ -42,3 +42,15 @@ for a in ANGLES:
             if w.geom_type != "Polygon" or len(w.interiors) != t0: break
             e += .1
         print(f"  {a:2} deg {nom} : {e:.1f} mm, {t0} fenêtres, {n0} morceau")
+print("patins sous la plaque :")
+for x, y in PATINS:
+    p = Point(x, y); tr = box(CX0 - JX, YC - DEMI, CX1 + JX, YC + DEMI)
+    haut = min(I(b, disque(x + dx, y + dy, .4, 0, FOND))/disque(0, 0, .4, 0, 1).volume for dx in np.arange(-5, 5.1, 1) for dy in np.arange(-5, 5.1, 1) if math.hypot(dx, dy) < 5.05)
+    print(f"  ({x}, {y}) bord {CONTOUR.exterior.distance(p) - PATIN_D/2:.1f} mm dedans={CONTOUR.contains(p)}, vis {min(p.distance(Point(q)) for q in VIS) - PATIN_D/2 - TETE_D/2:.1f} mm, trou du clip {p.distance(tr) - PATIN_D/2:.1f} mm, matière au-dessus {haut:.1f} mm, contact {I(b, disque(x, y, 10, PATIN_P - 3, PATIN_P)):.2f}")
+print("patins sous les cales :")
+for a in ANGLES:
+    c = cale(a)
+    for y in (-PATIN_Y, PATIN_Y):
+        plein = sous_semelle(a, y, PATIN_D + 1.2, .05, PATIN_P + 1.5); anneau = moins(plein, sous_semelle(a, y, PATIN_D, -1, PATIN_P))
+        print(f"  {a:2} deg y {y:+} : matière autour (0,6 mm) et au-dessus (1,5 mm) {100*I(c, anneau)/anneau.volume:.1f} %, contact {I(c, sous_semelle(a, y, 10, PATIN_P - 3, PATIN_P)):.2f}")
+print("appuis PCB :", [(p.x, p.y) for p in appuis_pcb()], "| volume total dépassant de BASE sous le PCB", round(I(b, ext(CONTOUR.buffer(1), BASE, FOND + 1)), 1))

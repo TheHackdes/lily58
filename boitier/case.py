@@ -10,7 +10,8 @@ from shapely.ops import polygonize, unary_union
 ICI = pathlib.Path(__file__).resolve().parent
 ANGLES = [5, 10, 15]
 # --- empilement
-FOND = 5.6                     # plaque du dessous
+FOND = 5.4                     # dessous, au niveau des plots de vis (prise des vis M2x5)
+BASE = 4.2                     # dessous, partout ailleurs (bord visible)
 TETE, TETE_D = 2.0, 4.6        # logement des têtes de vis : profondeur, diamètre
 ECART = 0.3                     # plaque -> dessous du PCB
 PCB_EP, PLAQUE = 1.6, 1.5        # PCB ; plaque du dessus au bord des trous (clips MX)
@@ -21,7 +22,7 @@ Z_PCB = FOND + ECART
 Z_HAUT = Z_PCB + PCB_EP + 3.5  # dessous de la plaque du dessus (MX : 5 mm entre son dessus et le PCB)
 Z_ENTR = Z_HAUT - ENTRETOISE   # appui des entretoises
 TROU = 14.05                      # trou de switch
-CREUX, CARTE, BORD = 2.6, 3.4, 1.6  # creux sous les supports ; sous la carte ; rebord
+SOL, SOL_CARTE, BORD = 2.8, 2.2, 1.6  # épaisseur sous les composants ; sous la carte ; largeur du rebord
 # --- clip
 XC, YC = 97.0, -82.8                # centre du clip (zone sans composant)
 Z_LANG = 2.2                    # épaisseur de la plaque autour du trou
@@ -32,7 +33,10 @@ CROCHET, PRE = 0.42, 0.06          # saillie des crochets ; serrage au repos (pa
 JY = 0.15                        # jeu du cou, par côté
 DEMI_L = 29.5                    # demi-longueur de la cale
 OLED_VIS = [(86, -85), (108, -85)]
-PATINS = [(219, -52), (219, -110), (117, -44), (113, -129)]                    # emplacements conseillés sous la plaque
+# --- patins antidérapants ronds, 10 x 3 mm
+PATIN_D, PATIN_P = 10.5, 1.0   # logement : diamètre, profondeur
+PATINS = [(219, -52), (219, -110), (117, -44), (113, -129)]  # sous la plaque
+PATIN_Y = 16.5                 # sous la cale : écart au centre
 
 # --- lecture du PCB
 def sexp(s):
@@ -125,18 +129,28 @@ def logement_vis(x, y):
     pont1 = tete.intersection(box(x - 5, y - 1.2, x + 5, y + 1.2)); pont2 = box(x - 1.2, y - 1.2, x + 1.2, y + 1.2)
     return [ext(tete.buffer(.2), -1, .2), ext(tete, -1, TETE), ext(pont1, TETE - .1, TETE + e), ext(pont2, TETE, TETE + 2*e), ext(c.buffer(1.2, 32), TETE, FOND + 1)]
 
+def appuis_pcb():
+    """Petits plots qui soutiennent le PCB près des bords, là où il n'y a aucun composant."""
+    comp = unary_union([pastilles(m).buffer(.4) for m in mods if m["pads"]]); libre = CONTOUR.buffer(-3.2).difference(comp.buffer(2.5))
+    x0, y0, x1, y1 = CONTOUR.bounds
+    P = [Point(x, y) for x in np.arange(x0, x1, .5) for y in np.arange(y0, y1, .5) if libre.contains(Point(x, y))]
+    return [min(P, key=lambda p: p.distance(Point(c))) for c in ((x1, -45), (x1, -112), (167, y1), (167, -118), (113, y0))]
+
 def dessous():
     trou = box(CX0 - JX, YC - DEMI, CX1 + JX, YC + DEMI)
     plein = box(80, YC - DEMI - 2.2, 110, YC + DEMI + 2.2); zone = trou.buffer(1.0, join_style=2)
     plots = unary_union([Point(v).buffer(4.2) for v in VIS]); appuis = unary_union([Point(v).buffer(2.5) for v in VIS])
     comp = unary_union([pastilles(m).buffer(.4) for m in mods if m["pads"] and "HOLE" not in m["nom"]])
-    creux = CONTOUR.buffer(-BORD).difference(plots).difference(plein).union(comp).difference(appuis)
-    def tailler(p, prof): return [ext(g, FOND - prof, FOND + 1) for g in getattr(p, "geoms", [p]) if g.area > .5]
-    coupe = tailler(creux, CREUX) + tailler(box(82, -75.5, 110, -38.2), CARTE) + [ext(zone, Z_LANG, FOND + 1), ext(trou, -1, FOND + 1)]
+    petits = unary_union([p.buffer(2.5) for p in appuis_pcb()])
+    creux = CONTOUR.buffer(-BORD).difference(plots).difference(plein).difference(petits).union(comp).difference(appuis)
+    def tailler(p, z): return [ext(g, z, FOND + 1) for g in getattr(p, "geoms", [p]) if g.area > .5]
+    coupe = tailler(creux, SOL) + tailler(box(82, -75.5, 110, -38.2).difference(petits), SOL_CARTE) + [ext(zone, Z_LANG, FOND + 1), ext(trou, -1, FOND + 1)]
     coupe += [ext(trou.buffer(d, join_style=2), -1, z) for d, z in ((.3, .2), (.15, .4))]
     for x, y in VIS: coupe += [*logement_vis(x, y), disque(x, y, 5.0, Z_ENTR, FOND + 1)]
-    coupe += [disque(x, y, 5.5, FOND - 1.6, FOND + 1) for x, y in OLED_VIS]
-    return moins(ext(CONTOUR, 0, FOND), *coupe)
+    coupe += [disque(x, y, 5.5, Z_PCB - 1.9, FOND + 1) for x, y in OLED_VIS]
+    for x, y in PATINS: coupe += [disque(x, y, PATIN_D, -1, PATIN_P), disque(x, y, PATIN_D + .4, -1, .2)]
+    hauts = plots.union(petits).intersection(CONTOUR)
+    return moins(union(ext(CONTOUR, 0, BASE), *[ext(g, BASE - .5, FOND) for g in getattr(hauts, "geoms", [hauts])]), *coupe)
 
 def profil_cale(bas, sil=None):
     """Profil (y, z) de la cale, y = 0 au centre du clip ; bas = z le plus haut de la semelle ; sil = silhouette."""
@@ -161,6 +175,11 @@ def profil_cale(bas, sil=None):
             L += [g for g in getattr(q, "geoms", [q]) if g.area > 5]; k += 9.5
     return p.difference(unary_union(L + [miroir_y(g) for g in L])) if L else p
 
+def sous_semelle(angle, y, d, z0, z1):
+    """Disque perpendiculaire à la semelle de la cale ; z compté depuis la semelle, vers le haut."""
+    t = math.radians(angle); xm = (CX0 + CX1)/2
+    c = disque(0, 0, d, z0, z1); c.apply_transform(trimesh.transformations.rotation_matrix(-t, [0, 1, 0])); c.apply_translation([xm, YC + y, -(X_PIVOT - xm)*math.tan(t)]); return c
+
 def cale(angle):
     t = math.tan(math.radians(angle)); sol = lambda x: -(X_PIVOT - x)*t; H = -sol(CX0)
     R = min(6.0, .45*H); U = np.linspace(0, 1, 25); q = [(R*(1 - math.cos(math.pi/2*u)), -1.5 + (1.5 - H)*u) for u in U]
@@ -170,7 +189,7 @@ def cale(angle):
     p = A.translate(p, YC, 0); a, b = a + YC, b + YC
     m = le_long_de_x(shapely.set_precision(p.simplify(.005), .001), CX0, CX1)
     sous = le_long_de_y(Polygon([(CX0 - 5, sol(CX0 - 5) - 60), (CX1 + 5, sol(CX1 + 5) - 60), (CX1 + 5, sol(CX1 + 5)), (CX0 - 5, sol(CX0 - 5))]), a - 5, b + 5)
-    return moins(m, sous)
+    return moins(m, sous, *[sous_semelle(angle, y, PATIN_D, -1, PATIN_P) for y in (-PATIN_Y, PATIN_Y)])
 
 def miroir(m):
     m = m.copy(); m.vertices[:, 0] *= -1; m.invert(); return m
